@@ -294,13 +294,13 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 <header class="masthead">
   <p class="eyebrow">Amplitude end to end · hands-on hour</p>
   <h1>Handout</h1>
-  <p class="lede">Every prompt, snippet and checklist for the six stations. Copy from here, not from the projector.</p>
+  <p class="lede">Everything for the five hands-on stations: the app, its taxonomy, the exercise, and the charts to build.</p>
 </header>
 
 <div class="note tip">
-  <span class="tag">The short version — three prompts</span>
-  <p>Create a project, then: <strong>prompt one</strong> builds a to-do app, <strong>prompt two</strong> comes out of Amplitude and instruments it, <strong>prompt three</strong> adds the four events <em>you</em> chose. Then you verify and analyse your own behaviour.</p>
-  <p>You won't hand-write instrumentation today. Your job is choosing what to measure and checking what the AI wrote. If you fall behind, grab the <a href="#finished">finished app</a> and keep going.</p>
+  <span class="tag">The short version</span>
+  <p>Create an Amplitude project, connect it to <strong>Tickbox</strong> — a small to-do app that's already instrumented — then use the app, work out what its data can and can't tell you, and go and find out.</p>
+  <p>You won't be building or instrumenting anything today. The tour covers how that's done; the hour is for the part that's actually your job.</p>
 </div>
 
 <!-- ===================== STATION 1 ===================== -->
@@ -309,15 +309,15 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   <div class="station-head">
     <span class="snum">1</span>
     <h2>Get your project</h2>
-    <span class="mins">6 min</span>
+    <span class="mins">5 min</span>
   </div>
 
   <ol class="steps">
     <li>Log in to Amplitude, or create a free account at <strong>amplitude.com</strong>.</li>
     <li><strong>Create a new project</strong> named <code>workshop-yourname</code>.<br>
         Settings → Organization settings → Projects → <strong>Create project</strong>.</li>
-    <li>Open the project and copy its <strong>API key</strong> from General settings. Keep the tab open — you'll come back to Amplitude at station 3.</li>
-    <li>Find these four things in the left nav: <strong>Data</strong>, <strong>Charts</strong>, <strong>Chat</strong>, <strong>Agents</strong>.</li>
+    <li>Copy its <strong>API key</strong> from General settings.</li>
+    <li>Find these in the left nav: <strong>Data</strong>, <strong>Charts</strong>, <strong>Chat</strong>.</li>
   </ol>
 
   <div class="note warn">
@@ -327,7 +327,7 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
   <div class="donewhen">
     <span class="tick">Done when</span>
-    <span class="txt">You have a project and its API key.</span>
+    <span class="txt">You have an API key on your clipboard.</span>
   </div>
 </section>
 
@@ -336,52 +336,40 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 <section class="station">
   <div class="station-head">
     <span class="snum">2</span>
-    <h2>Vibe code a to-do app</h2>
-    <span class="mins">12 min</span>
+    <h2>Connect Tickbox, then use it</h2>
+    <span class="mins">10 min</span>
   </div>
 
-  <p>Use <strong>Lovable</strong>, <strong>Claude Code</strong>, or <strong>Cursor</strong> — whichever you already have access to. Paste the prompt below as-is and let it build. Don't refine it on the first pass.</p>
+  <ol class="steps">
+    <li>Open <a href="todo-app.html"><strong>Tickbox</strong></a>. It's a to-do app, already instrumented.</li>
+    <li>Paste your <strong>API key</strong> into the box on the right and hit <strong>Connect</strong>.</li>
+    <li><strong>Use it properly for five minutes.</strong> Add tasks, vary the priorities, set a couple of due dates in the past so they go overdue, complete some, delete some, switch the filters.</li>
+    <li>Keep two things on screen at once: the <strong>Events fired</strong> panel in Tickbox, and <strong>Data → Event Explorer</strong> in Amplitude.</li>
+  </ol>
 
   <div class="note tip">
-    <span class="tag">Keep the chat open</span>
-    <p>Stations 3 and 4 are two more prompts in this same conversation. Don't close it, and don't start a fresh chat.</p>
+    <span class="tag">Why both panels</span>
+    <p>The panel in the app shows what's being <em>sent</em>, at the moment it's sent. Event Explorer shows what Amplitude <em>received</em>. When a real app's data looks wrong, those two screens are where you start — one tells you whether the problem is before the network or after it.</p>
   </div>
 
-  <div class="codewrap">
-    <div class="codebar">
-      <span class="label">Prompt one — paste into your tool</span>
-      <button class="copy" type="button">Copy</button>
-    </div>
-    <pre>Build a single-page to-do app called Tickbox. Keep it to one self-contained
-HTML file with inline CSS and vanilla JavaScript — no build step, no frameworks.
-
-Features:
-- Add a task with a title, a priority (low / medium / high), and an optional due date
-- Tick a task to complete it, and untick to reopen it
-- Delete a task
-- Filter the list by All / Open / Done
-- A "Clear completed" button
-- Show a count of open and total tasks
-- Persist tasks in localStorage so a refresh keeps them
-- Mark overdue tasks visually
-
-Design: clean and modern, dark background, generous spacing, a readable
-sans-serif. No emoji. Make it look deliberate rather than decorated.
-
-Important: give every interactive element a clear, stable id or class —
-I am going to add analytics instrumentation to this next.</pre>
+  <div class="note">
+    <span class="tag">Install this too</span>
+    <p>The <strong>Amplitude Chrome extension</strong> shows the same thing for any site, not just one with a debug panel built in. Worth having installed permanently.</p>
+    <p><a href="https://tinyurl.com/ampl-debug">tinyurl.com/ampl-debug</a></p>
   </div>
 
-  <div class="note hot">
-    <span class="tag">The one requirement that matters</span>
-    <p>Your app needs <strong>several genuinely distinct actions</strong> — add, complete, delete, filter, set priority. An app with one button gives you nothing to analyse at station 5.</p>
+  <div class="note warn">
+    <span class="tag">If nothing arrives</span>
+    <ul class="plain">
+      <li><strong>Wrong API key</strong> — a key from a different project, or the secret key.</li>
+      <li><strong>Ad blocker</strong> eating the requests. Check the network tab for calls to <code>amplitude.com</code>, or try a private window with extensions off.</li>
+      <li><strong>Looking at the wrong project</strong> in Amplitude, or a chart whose time range excludes the last few minutes. Event Explorer is real-time; charts aren't always.</li>
+    </ul>
   </div>
-
-  <p><strong>Resist the urge to polish.</strong> You have fifteen minutes and the app is not the deliverable.</p>
 
   <div class="donewhen">
     <span class="tick">Done when</span>
-    <span class="txt">You can add a task, complete it, and delete it.</span>
+    <span class="txt">Your events are landing in Event Explorer.</span>
   </div>
 </section>
 
@@ -390,90 +378,52 @@ I am going to add analytics instrumentation to this next.</pre>
 <section class="station">
   <div class="station-head">
     <span class="snum">3</span>
-    <h2>Let Amplitude instrument it</h2>
+    <h2>What can you actually answer?</h2>
     <span class="mins">12 min</span>
   </div>
 
-  <p>There's an app to instrument now, so this is the point to go and get Amplitude's prompt. It arrives with your API key already in it.</p>
+  <p>Pens, not keyboards. This is the part that's genuinely your job on a real product.</p>
 
-  <ol class="steps">
-    <li>Back in Amplitude, open the <strong>JavaScript quickstart</strong> and switch to the <strong>AI Prompt</strong> tab.<br>
-        Either the in-product onboarding flow, or
-        <a href="https://amplitude.com/docs/get-started/amplitude-quickstart">amplitude.com/docs/get-started/amplitude-quickstart</a> — both have the same tabs.</li>
-    <li><strong>Click the API key button</strong> in the code block. That injects your real key into the prompt text.</li>
-    <li><strong>Copy the whole prompt and paste it into the same chat</strong> as prompt one. Let it work.</li>
-    <li><strong>Read what it changed</strong> before you move on — checklist below.</li>
-    <li>Reload your app, click around, then open <strong>Data → Event Explorer</strong> in Amplitude and watch the live stream.</li>
-  </ol>
+  <h3 class="sub">3a · Everything Tickbox sends</h3>
 
-  <div class="note tip">
-    <span class="tag">Install this now — you'll use it twice</span>
-    <p>The <strong>Amplitude Chrome extension</strong> shows you exactly what's leaving the browser: every event, with its properties, as it fires. It's the fastest way to tell "nothing is being sent" apart from "something is being sent and not arriving".</p>
-    <p><a href="https://tinyurl.com/ampl-debug">tinyurl.com/ampl-debug</a></p>
-  </div>
+  <table>
+    <thead><tr><th>Event</th><th>Properties</th></tr></thead>
+    <tbody>
+      <tr><th>Task Created</th><td><code>priority</code>, <code>has_due_date</code>, <code>title_length</code>, <code>open_tasks_after</code></td></tr>
+      <tr><th>Task Completed</th><td><code>priority</code>, <code>seconds_to_complete</code>, <code>was_overdue</code></td></tr>
+      <tr><th>Task Deleted</th><td><code>priority</code>, <code>was_completed</code></td></tr>
+      <tr><th>Task Reopened</th><td><code>priority</code></td></tr>
+      <tr><th>Filter Changed</th><td><code>filter</code></td></tr>
+      <tr><th>Completed Tasks Cleared</th><td><code>tasks_cleared</code></td></tr>
+    </tbody>
+  </table>
 
-  <div class="note warn">
-    <span class="tag">The one thing to get right</span>
-    <p>Click the <strong>API key button before you copy</strong>. Miss it and you'll paste the literal text <code>AMPLITUDE_API_KEY</code> into your app, and nothing will arrive — with no error to tell you why.</p>
-  </div>
+  <p>Plus everything <strong>Autocapture</strong> picks up for free — page views, sessions, clicks, device and browser properties — and two user properties, <code>tasks_created_total</code> and <code>workshop_participant</code>.</p>
 
-  <div class="codewrap">
-    <div class="codebar">
-      <span class="label">Prompt two — roughly what you'll be copying</span>
-      <button class="copy" type="button">Copy</button>
-    </div>
-    <pre>Install and configure Amplitude for this JavaScript web application.
+  <h3 class="sub">3b · Write four questions</h3>
 
-Use API key: <span class="hl">AMPLITUDE_API_KEY</span>
+  <p>Four things you'd genuinely want to know if Tickbox were your product. Product questions, not analytics ones — <em>"do people who set priorities actually finish more?"</em>, <em>"do overdue tasks ever get done, or just deleted?"</em></p>
 
-Requirements:
-- Run the implementation only on the client.
-- Initialize Amplitude once during app load.
-- Install the correct browser package for this project.
-- Enable fetchRemoteConfig: true.
-- Enable autocapture for attribution, page views, sessions, element
-  interactions, form interactions, and file downloads.
-- Enable Session Replay with sampleRate: 1.
-- Preserve the project's existing TypeScript and framework patterns.</pre>
-  </div>
+  <p>Then sort each one into a bucket:</p>
 
-  <p>Use the copy from Amplitude rather than this one — this is here so you know what you're looking for.</p>
-
-  <h3 class="sub">Review what the AI wrote</h3>
-
-  <p>This is exactly the review you'd do on an engineer's instrumentation pull request. Practise it here, where the stakes are zero.</p>
-
-  <ul class="checks">
-    <li>Which <strong>package</strong> did it install? <code>@amplitude/unified</code>, <code>@amplitude/analytics-browser</code>, or a script tag — any is fine, but know which.</li>
-    <li>Where does <code>init</code> run? It should be <strong>once</strong>, at app load, and <strong>client-side only</strong>.</li>
-    <li>Is <code>autocapture</code> actually enabled, and is <code>sessionReplay.sampleRate</code> set to <code>1</code>?</li>
-    <li>Did it hardcode your API key, or put it in an env var? Either is acceptable here — the API key is public — but notice which it chose.</li>
-    <li>Did it invent any events of its own? If so, note them. You're about to name your own at station 4.</li>
-  </ul>
-
-  <h3 class="sub">Then confirm the data arrives</h3>
-
-  <p>In Event Explorer you should see Autocapture events within a few seconds: <strong>Page viewed</strong>, <strong>Start session</strong>, and <strong>Element clicked</strong>.</p>
-
-  <div class="note warn">
-    <span class="tag">When nothing shows up</span>
-    <p>In order of likelihood:</p>
-    <ul class="plain">
-      <li><strong>Wrong API key</strong> — the prompt carried a key from a different project, or you pasted the secret key.</li>
-      <li><strong>Ad blocker</strong> eating the requests. Check the network tab for calls to <code>amplitude.com</code>, or the Chrome extension — if it shows nothing at all, the SDK isn't running.</li>
-      <li><strong>Init ran server-side</strong> — in a framework like Next.js the AI sometimes initialises in the wrong place. The prompt asks for client-only; check it obeyed.</li>
-      <li><strong>Looking at the wrong project</strong>, or a chart whose time range excludes the last few minutes. Event Explorer is real-time; charts are not always.</li>
-    </ul>
-  </div>
+  <table>
+    <thead><tr><th>Bucket</th><th>Means</th></tr></thead>
+    <tbody>
+      <tr><th>Answerable</th><td>The events and properties are there. You just need to build the chart.</td></tr>
+      <tr><th>Nearly</th><td>You'd need one more property on an event that already exists.</td></tr>
+      <tr><th>Not a chance</th><td>Nobody thought to measure it. Note what you'd add.</td></tr>
+    </tbody>
+  </table>
 
   <div class="note tip">
-    <span class="tag">What just happened</span>
-    <p>You wrote no instrumentation code and you now have Autocapture <strong>and</strong> Session Replay running. That part's handled, so your effort goes into station 4.</p>
+    <span class="tag">Try to find one in the third bucket</span>
+    <p>Editing a task is a good example — there's no event for it, so <em>"does editing a task make it more likely to get finished?"</em> simply can't be answered, and no amount of clever analysis fixes that.</p>
+    <p>On a real product that's the moment you file the ticket. The alternative is finding out a quarter later, when someone asks and you can't answer.</p>
   </div>
 
   <div class="donewhen">
     <span class="tick">Done when</span>
-    <span class="txt">Autocapture events appear in Event Explorer.</span>
+    <span class="txt">You have four questions, sorted, and at least one you can't answer.</span>
   </div>
 </section>
 
@@ -482,138 +432,11 @@ Requirements:
 <section class="station">
   <div class="station-head">
     <span class="snum">4</span>
-    <h2>Add your own events</h2>
-    <span class="mins">12 min</span>
+    <h2>Answer them</h2>
+    <span class="mins">15 min</span>
   </div>
 
-  <p>Autocapture told you <em>what's happening</em>. It can't tell you whether people <em>succeeded</em>. That needs events you chose, and choosing them isn't something a tool does for you.</p>
-
-  <h3 class="sub">4a · Plan first — five minutes, no keyboard</h3>
-
-  <p>Write down four questions you'd want answered about this app. Then work backwards to the events. Worked example:</p>
-
-  <table>
-    <thead><tr><th>Step</th><th>Example</th></tr></thead>
-    <tbody>
-      <tr><th>Question</th><td>Do people who set priorities complete more tasks?</td></tr>
-      <tr><th>Needs events</th><td><code>Task Created</code>, <code>Task Completed</code></td></tr>
-      <tr><th>Needs property</th><td><code>priority</code> on both — an <strong>event</strong> property, because it describes that task, not the person</td></tr>
-      <tr><th>Becomes</th><td>A funnel, segmented by <code>priority</code></td></tr>
-    </tbody>
-  </table>
-
-  <div class="note">
-    <span class="tag">Why this order</span>
-    <p>Deriving events from <em>questions</em> rather than from looking at your own UI is what separates a tracking plan from a pile of events. It's also the step everyone wants to skip.</p>
-  </div>
-
-  <h3 class="sub">4b · Prompt three — name them yourself</h3>
-
-  <p>Paste this into the same chat. It dictates the names on purpose — left to itself, an AI tool will give you <code>onTaskAdd</code>, and you'll be living with that name for a long time.</p>
-
-  <div class="codewrap">
-    <div class="codebar">
-      <span class="label">Prompt three — paste into the same chat</span>
-      <button class="copy" type="button">Copy</button>
-    </div>
-    <pre>Add these four Amplitude events to the app. Use these exact event names
-and property names — do not invent your own.
-
-Task Created    → priority, has_due_date, title_length, open_tasks_after
-Task Completed  → priority, seconds_to_complete, was_overdue
-Task Deleted    → priority, was_completed
-Filter Changed  → filter
-
-Also set two user properties after a task is created:
-tasks_created_total (number) and workshop_participant (true).
-
-Rules:
-- Fire each event where the action actually happens, not on a generic click handler.
-- Booleans must be real booleans, numbers must be real numbers.
-- seconds_to_complete is the time between task creation and completion.
-- Don't add any events beyond these four.</pre>
-  </div>
-
-  <h3 class="sub">4c · Check what it wrote</h3>
-
-  <p>Roughly what you're looking for. Yours will differ in style — what matters is the event names, the property names, and the types.</p>
-
-  <div class="codewrap">
-    <div class="codebar">
-      <span class="label">Reference — compare, don't copy</span>
-      <button class="copy" type="button">Copy</button>
-    </div>
-    <pre><span class="c">// where a task is created</span>
-amplitude.<span class="f">track</span>(<span class="s">'Task Created'</span>, {
-  <span class="f">priority</span>:         priority,             <span class="c">// 'low' | 'medium' | 'high'</span>
-  <span class="f">has_due_date</span>:     <span class="k">Boolean</span>(dueDate),      <span class="c">// a boolean, not "yes"</span>
-  <span class="f">title_length</span>:     title.length,
-  <span class="f">open_tasks_after</span>: openCount
-});
-
-<span class="c">// where a task is ticked complete</span>
-amplitude.<span class="f">track</span>(<span class="s">'Task Completed'</span>, {
-  <span class="f">priority</span>:            task.priority,
-  <span class="f">seconds_to_complete</span>: <span class="k">Math</span>.round((<span class="k">Date</span>.now() - task.createdAt) / 1000),
-  <span class="f">was_overdue</span>:         wasOverdue
-});
-
-<span class="c">// where a task is deleted — tidying up vs giving up</span>
-amplitude.<span class="f">track</span>(<span class="s">'Task Deleted'</span>, { <span class="f">priority</span>: task.priority, <span class="f">was_completed</span>: task.done });
-
-<span class="c">// where the filter changes</span>
-amplitude.<span class="f">track</span>(<span class="s">'Filter Changed'</span>, { <span class="f">filter</span>: filter });
-
-<span class="c">// user properties describe the person, not the action</span>
-<span class="k">const</span> id = <span class="k">new</span> amplitude.<span class="f">Identify</span>();
-id.<span class="f">set</span>(<span class="s">'tasks_created_total'</span>, totalCreated);
-id.<span class="f">set</span>(<span class="s">'workshop_participant'</span>, <span class="k">true</span>);
-amplitude.<span class="f">identify</span>(id);</pre>
-  </div>
-
-  <h3 class="sub">4d · Verify, again</h3>
-
-  <p>Back to Event Explorer — and the Chrome extension from station 3, which is quicker for checking property values. Use all four points this time:</p>
-
-  <ul class="checks">
-    <li>Your four events <strong>arrive</strong> within a few seconds of the action</li>
-    <li>Event <strong>names</strong> are exactly what you specified — no <code>onTaskAdd</code>, no typos</li>
-    <li>Every property is <strong>populated</strong>, not empty or <code>undefined</code></li>
-    <li>Property <strong>types</strong> are right — numbers as numbers, booleans as booleans</li>
-  </ul>
-
-  <div class="note warn">
-    <span class="tag">The two failures specific to this station</span>
-    <p><strong>Properties come through as <code>undefined</code></strong> — the variable wasn't in scope where the AI put the <code>track()</code> call. Tell it where the value lives.</p>
-    <p><strong>Events fire twice</strong> — it added a call in two places, or wired a generic click handler as well as the specific action. Ask it to show you every <code>track()</code> call it added.</p>
-  </div>
-
-  <div class="note warn">
-    <span class="tag">The anti-pattern to refuse</span>
-    <p>If the AI produces a single <code>Button Clicked</code> event with a <code>button_name</code> property, make it change that. It feels efficient and makes analysis painful — every funnel step becomes the same event with a different filter. <strong>Name events after what happened, not what was clicked.</strong></p>
-  </div>
-
-  <div class="donewhen">
-    <span class="tick">Done when</span>
-    <span class="txt">Your four events arrive, correctly named, with populated properties of the right type.</span>
-  </div>
-</section>
-
-<!-- ===================== STATION 5 ===================== -->
-
-<section class="station">
-  <div class="station-head">
-    <span class="snum">5</span>
-    <h2>Analyse your own data</h2>
-    <span class="mins">10 min</span>
-  </div>
-
-  <p>This is the demo from the start of the session, run on your own data instead of someone else's.</p>
-
-  <h3 class="sub">First, make some data</h3>
-  <p>Two minutes of using your own app properly. Vary the priorities. Complete some, delete some, leave some open. Add a couple with due dates in the past so <code>was_overdue</code> has something to say.</p>
-
-  <h3 class="sub">Then build three things</h3>
+  <h3 class="sub">Build three things</h3>
 
   <table>
     <thead><tr><th>Chart</th><th>Build it like this</th><th>What you're looking for</th></tr></thead>
@@ -637,38 +460,38 @@ amplitude.<span class="f">identify</span>(id);</pre>
   </table>
 
   <h3 class="sub">Then ask Global Agent</h3>
-  <p>Open <strong>Global Agent</strong> — the Chat item in the left nav, or the floating button in the bottom-right corner — and ask a question about your own app:</p>
+  <p>Open <strong>Global Agent</strong> — the Chat item in the left nav, or the floating button in the bottom-right corner — and put one of your own questions to it in plain English:</p>
   <ul class="plain">
     <li>"Which priority gets completed most often?"</li>
     <li>"How long do people take to complete a task?"</li>
-    <li>"What events exist in this project?"</li>
+    <li>"Do overdue tasks get completed or deleted?"</li>
   </ul>
 
   <div class="note">
-    <span class="tag">Honest caveat</span>
-    <p><strong>You can't build a real retention chart today.</strong> Retention needs days of data and you have about fifteen minutes of it. Look at retention in a demo project instead — it's the chart you'll rely on most and the one you can't fake in an hour.</p>
+    <span class="tag">One caveat</span>
+    <p><strong>You can't build a real retention chart today.</strong> Retention needs days of data and you have about fifteen minutes of it. Look at retention in a demo project instead — you'll use it a lot in practice, it just needs more than an hour of data.</p>
   </div>
 
   <div class="donewhen">
     <span class="tick">Done when</span>
-    <span class="txt">You have a segmentation, a funnel, and a cohort built from your own behaviour.</span>
+    <span class="txt">You've answered at least two of your four questions with a chart.</span>
   </div>
 </section>
 
-<!-- ===================== STATION 6 ===================== -->
+<!-- ===================== STATION 5 ===================== -->
 
 <section class="station">
   <div class="station-head">
-    <span class="snum">6</span>
+    <span class="snum">5</span>
     <h2>Stretch goals</h2>
     <span class="mins">bonus</span>
   </div>
 
   <ul class="plain">
-    <li><strong>Watch yourself.</strong> Session Replay is already running — prompt two turned it on at <code>sampleRate: 1</code>. Find your own session and watch it back.</li>
-    <li><strong>Survey yourself.</strong> Build a one-question survey in Guides &amp; Surveys, target your own app, answer it, then find the response as data.</li>
-    <li><strong>Flag something.</strong> Put a feature flag around a button, toggle it, and watch the exposure event arrive.</li>
-    <li><strong>Connect MCP.</strong> In Lovable: avatar → Settings → Connectors → search Amplitude → authorise. Then ask your tool to review your instrumentation against your real taxonomy. Verify with: <em>"What Amplitude projects can I access?"</em></li>
+    <li><strong>Watch yourself.</strong> Session Replay is already running in Tickbox. Find your own session and watch it back.</li>
+    <li><strong>Survey yourself.</strong> Build a one-question survey in Guides &amp; Surveys, target it at Tickbox, answer it, then find your own response as data.</li>
+    <li><strong>Instrument something.</strong> If you're technical and curious: take Amplitude's <strong>AI Prompt</strong> — JavaScript quickstart → AI Prompt tab, click the API key button before copying — point a coding tool at an app of your own, and see what it does. That's the half we skipped today.</li>
+    <li><strong>Connect MCP.</strong> In Lovable: avatar → Settings → Connectors → search Amplitude → authorise. Then ask your tool what events your project already has.</li>
   </ul>
 </section>
 
@@ -679,14 +502,14 @@ amplitude.<span class="f">identify</span>(id);</pre>
 <section class="station" id="finished">
   <div class="station-head">
     <span class="snum">✱</span>
-    <h2>The finished app</h2>
-    <span class="mins">safety net</span>
+    <h2>About Tickbox</h2>
+    <span class="mins">reference</span>
   </div>
 
-  <p>If your build goes sideways, use this instead — a complete, instrumented to-do app called <strong>Tickbox</strong>. It has an on-screen event log so you can watch each event fire as you trigger it, which is worth a look even if your own build worked.</p>
+  <p>Tickbox is a small to-do app with Amplitude already wired in. The on-screen event log shows each event the moment it fires, which is what makes it useful for a workshop — you can watch instrumentation happen rather than reading about it.</p>
 
   <ol class="steps">
-    <li>Open <a href="https://claude.ai/code/artifact/bc53223f-65ec-4b3f-a5f1-ac18fa62208c">Tickbox</a>, or the <code>todo-app.html</code> file from the workshop pack.</li>
+    <li>Open <a href="todo-app.html">Tickbox</a>.</li>
     <li>Paste your API key into the <strong>Amplitude project</strong> box and hit <strong>Connect</strong>.</li>
     <li>Use the app. Watch the <strong>Events fired</strong> panel and Event Explorer in Amplitude side by side.</li>
   </ol>
@@ -698,7 +521,7 @@ amplitude.<span class="f">identify</span>(id);</pre>
 
   <div class="note tip">
     <span class="tag">Read it, don't just run it</span>
-    <p>The tracking code is about thirty lines and commented. If you only have time for one thing, read the <code>track()</code> function and the four call sites — that's the whole lesson in miniature.</p>
+    <p>The tracking code is about thirty lines and commented. If you want to see what instrumentation actually looks like, view source and read the <code>track()</code> function and its call sites — that's the whole of it.</p>
   </div>
 </section>
 
