@@ -541,6 +541,27 @@ svg .sm  { font-family: "IBM Plex Sans", sans-serif; font-size: 12.5px; font-wei
   pointer-events: none;
 }
 
+/* ---------- full screen button ---------- */
+
+#fsbtn {
+  position: fixed; top: 14px; left: 16px; z-index: 40;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 8px; padding: 7px 11px;
+  color: var(--dim); cursor: pointer;
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: .08em; text-transform: uppercase;
+  opacity: .38; transition: opacity .18s ease, color .18s ease, border-color .18s ease;
+}
+#fsbtn:hover { opacity: 1; color: var(--text); border-color: var(--line-hi); }
+#fsbtn:focus-visible { opacity: 1; outline: 2px solid var(--teal); outline-offset: 2px; }
+#fsbtn svg { width: 13px; height: 13px; flex: none; }
+#fsbtn .exit { display: none; }
+body.isfull #fsbtn .enter { display: none; }
+body.isfull #fsbtn .exit  { display: block; }
+
+@media (prefers-reduced-motion: reduce) { #fsbtn { transition: none; } }
+
 /* ---------- timer ---------- */
 
 #timer {
@@ -650,7 +671,7 @@ svg .sm  { font-family: "IBM Plex Sans", sans-serif; font-size: 12.5px; font-wei
 <section class="slide cover" data-act="0" data-title="Cover">
   <div class="body">
     <h1>Amplitude,<br>end to <span class="tail">end.</span></h1>
-    <p class="sub">A working tour of the whole platform — then you build a product, instrument it, and analyse it yourself.</p>
+    <p class="sub">A working tour of the whole platform — then you take a live app apart and see what its data can actually tell you.</p>
     <div class="meta">
       <span>Two hours</span>
       <span><b>One hour</b> tour</span>
@@ -672,8 +693,8 @@ svg .sm  { font-family: "IBM Plex Sans", sans-serif; font-size: 12.5px; font-wei
       </div>
       <div class="card teal">
         <span class="tag">Something real</span>
-        <h3>A product you built</h3>
-        <p>Your own app, instrumented by you, sending live events into your own Amplitude project.</p>
+        <h3>Your own live data</h3>
+        <p>A working app connected to your own Amplitude project, and the charts you built from what it sent.</p>
       </div>
       <div class="card amber">
         <span class="tag">A habit</span>
@@ -681,7 +702,7 @@ svg .sm  { font-family: "IBM Plex Sans", sans-serif; font-size: 12.5px; font-wei
         <p>Asking "how would we know if this worked?" before the build rather than after it.</p>
       </div>
     </div>
-    <p class="caption">The second one is why we spend a whole hour on the exercise. Instrumentation makes a lot more sense once you've done it yourself.</p>
+    <p class="caption">The second one is why we spend a whole hour on the exercise. All of this makes far more sense on data you generated yourself, in a project you control.</p>
   </div>
 </section>
 
@@ -2028,6 +2049,16 @@ Requirements:
   </div><!-- /#stage -->
 </div><!-- /#viewport -->
 
+<button id="fsbtn" type="button" aria-label="Toggle full screen">
+  <svg class="enter" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+    <path d="M1.5 5.5v-4h4M14.5 5.5v-4h-4M1.5 10.5v4h4M14.5 10.5v4h-4"/>
+  </svg>
+  <svg class="exit" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+    <path d="M5.5 1.5v4h-4M10.5 1.5v4h4M5.5 14.5v-4h-4M10.5 14.5v-4h4"/>
+  </svg>
+  <span class="label">Full screen</span>
+</button>
+
 <div id="timer" aria-live="off">
   <span class="clock">00:00</span>
   <span class="plan"></span>
@@ -2057,7 +2088,7 @@ Requirements:
   </div>
 </div>
 
-<div id="nudge">? for keys · O to jump · T for timer</div>
+<div id="nudge">? for keys · O to jump · T for timer · F for full screen</div>
 
 <script>
 (function () {
@@ -2290,12 +2321,41 @@ Requirements:
       case "?": help.classList.add("on"); e.preventDefault(); break;
       case "t": case "T": toggleTimer(); break;
       case "r": case "R": resetTimer(); break;
-      case "f": case "F":
-        if (document.fullscreenElement) { document.exitFullscreen(); }
-        else if (document.documentElement.requestFullscreen) { document.documentElement.requestFullscreen(); }
-        break;
+      case "f": case "F": toggleFullscreen(); break;
     }
   });
+
+  /* ---------- full screen ---------- */
+
+  var fsbtn = document.getElementById("fsbtn");
+
+  function toggleFullscreen() {
+    var el = document.documentElement;
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } else if (el.requestFullscreen) {
+      el.requestFullscreen().catch(function () { /* denied — nothing to do */ });
+    } else if (el.webkitRequestFullscreen) {
+      el.webkitRequestFullscreen();
+    }
+  }
+
+  function syncFullscreen() {
+    var on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    document.body.classList.toggle("isfull", on);
+    fsbtn.querySelector(".label").textContent = on ? "Exit" : "Full screen";
+    fit();
+  }
+
+  fsbtn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    toggleFullscreen();
+  });
+  document.addEventListener("fullscreenchange", syncFullscreen);
+  document.addEventListener("webkitfullscreenchange", syncFullscreen);
+
+  // Some browsers don't fire a resize when entering fullscreen.
+  window.addEventListener("resize", fit);
 
   /* ---------- click to advance ---------- */
 
