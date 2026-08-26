@@ -242,15 +242,18 @@ pre .hl { color: #FFAE64; font-weight: 600; }
 /* ---------- checklist ---------- */
 
 ul.checks { list-style: none; padding: 0; margin: 0 0 16px; }
+/* Block + absolute checkbox, not grid: a grid li would promote every nested
+   <strong> and <code> into its own grid cell. */
 ul.checks li {
-  display: grid; grid-template-columns: 22px minmax(0, 1fr);
-  gap: 12px; align-items: start;
-  padding: 9px 0; border-bottom: 1px solid var(--line-soft);
+  position: relative;
+  padding: 9px 0 9px 34px;
+  border-bottom: 1px solid var(--line-soft);
   color: var(--dim); font-weight: 300;
 }
 ul.checks li::before {
-  content: ""; display: block;
-  width: 15px; height: 15px; margin-top: 6px;
+  content: ""; position: absolute;
+  left: 0; top: 15px;
+  width: 15px; height: 15px;
   border: 1.5px solid var(--line); border-radius: 4px;
 }
 
@@ -403,6 +406,12 @@ I am going to add analytics instrumentation to this next.</pre>
     <li>Reload your app, click around, then open <strong>Data → Event Explorer</strong> in Amplitude and watch the live stream.</li>
   </ol>
 
+  <div class="note tip">
+    <span class="tag">Install this now — you'll use it twice</span>
+    <p>The <strong>Amplitude Chrome extension</strong> shows you exactly what's leaving the browser: every event, with its properties, as it fires. It's the fastest way to tell "nothing is being sent" apart from "something is being sent and not arriving".</p>
+    <p><a href="https://tinyurl.com/ampl-debug">tinyurl.com/ampl-debug</a></p>
+  </div>
+
   <div class="note warn">
     <span class="tag">The one thing to get right</span>
     <p>Click the <strong>API key button before you copy</strong>. Miss it and you'll paste the literal text <code>AMPLITUDE_API_KEY</code> into your app, and nothing will arrive — with no error to tell you why.</p>
@@ -451,7 +460,7 @@ Requirements:
     <p>In order of likelihood:</p>
     <ul class="plain">
       <li><strong>Wrong API key</strong> — the prompt carried a key from a different project, or you pasted the secret key.</li>
-      <li><strong>Ad blocker</strong> eating the requests. Check the network tab for calls to <code>amplitude.com</code>, or try a private window with extensions off.</li>
+      <li><strong>Ad blocker</strong> eating the requests. Check the network tab for calls to <code>amplitude.com</code>, or the Chrome extension — if it shows nothing at all, the SDK isn't running.</li>
       <li><strong>Init ran server-side</strong> — in a framework like Next.js the AI sometimes initialises in the wrong place. The prompt asks for client-only; check it obeyed.</li>
       <li><strong>Looking at the wrong project</strong>, or a chart whose time range excludes the last few minutes. Event Explorer is real-time; charts are not always.</li>
     </ul>
@@ -564,7 +573,7 @@ amplitude.<span class="f">identify</span>(id);</pre>
 
   <h3 class="sub">4d · Verify, again</h3>
 
-  <p>Back to Event Explorer, and use all four points this time:</p>
+  <p>Back to Event Explorer — and the Chrome extension from station 3, which is quicker for checking property values. Use all four points this time:</p>
 
   <ul class="checks">
     <li>Your four events <strong>arrive</strong> within a few seconds of the action</li>
@@ -628,7 +637,7 @@ amplitude.<span class="f">identify</span>(id);</pre>
   </table>
 
   <h3 class="sub">Then ask Global Agent</h3>
-  <p>Press <code>⌘⇧K</code> (or <code>Ctrl+Shift+K</code>) and ask a question about your own app:</p>
+  <p>Open <strong>Global Agent</strong> — the Chat item in the left nav, or the floating button in the bottom-right corner — and ask a question about your own app:</p>
   <ul class="plain">
     <li>"Which priority gets completed most often?"</li>
     <li>"How long do people take to complete a task?"</li>
@@ -725,6 +734,7 @@ amplitude.<span class="f">identify</span>(id);</pre>
   <h3 class="sub">Where to go next</h3>
   <ul class="plain">
     <li><strong>amplitude.com/docs</strong> — start with <em>Plan your taxonomy</em> and <em>Find the right chart for your analysis</em>.</li>
+    <li><strong>Amplitude Chrome extension</strong> — <a href="https://tinyurl.com/ampl-debug">tinyurl.com/ampl-debug</a>. Keep it installed; it's the first thing to open when data looks wrong.</li>
     <li><strong>academy.amplitude.com</strong> — structured courses and certifications.</li>
     <li><strong>Amplitude MCP</strong> — connect your product data to Claude Code, Cursor, Lovable or ChatGPT. Two minutes, OAuth, inherits your own permissions.</li>
     <li><strong>The Amplitude community forum</strong> — for the questions docs don't cover.</li>
