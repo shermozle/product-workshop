@@ -551,9 +551,21 @@
     s.async = true;
 
     s.onload = function () {
-      // Session Replay has to be added as a plugin BEFORE init, otherwise the
-      // Unified Script gives you analytics only. sampleRate 1 = record every
-      // session, which is what you want for a workshop and not for production.
+      // Order matters, and it's the opposite of what you'd guess: the docs
+      // for the Unified Script init first, then add the Session Replay
+      // plugin. autocapture:true means all of it — page views, sessions,
+      // element interactions, forms, downloads, attribution. Passing a
+      // partial object instead silently leaves things off.
+      try {
+        window.amplitude.init(apiKey, {
+          autocapture: true,
+          fetchRemoteConfig: true
+        });
+      } catch (e) { /* already initialised by the script itself — fine */ }
+
+      // The script enables replay by default; setting the sample rate makes
+      // it explicit, and 1 means every session, which is what a workshop
+      // wants and production does not.
       replayOn = false;
       try {
         if (window.sessionReplay && window.sessionReplay.plugin) {
@@ -562,20 +574,12 @@
         }
       } catch (e) { /* replay unavailable — analytics still works */ }
 
-      // The Unified Script self-initialises with remote config. Calling init
-      // again is a safe no-op, and makes the config explicit for teaching.
-      try {
-        window.amplitude.init(apiKey, {
-          autocapture: { elementInteractions: true, webVitals: true },
-          fetchRemoteConfig: true
-        });
-      } catch (e) { /* already initialised — fine */ }
-
       connected = true;
       localStorage.setItem(STORAGE_KEY, apiKey);
       setStatus("live", replayOn ? "Sending · replay on" : "Sending to Amplitude");
       connBtn.textContent = "Reconnect";
       flushQueue();
+      flushUserProps();
       noteReplay();
     };
 
@@ -637,6 +641,29 @@
         clearInterval(t);
       }
     }, 500);
+  }
+
+  // User properties describe the person rather than an action, so there's
+  // only ever a latest value — we keep the newest and send it on connect.
+  var pendingProps = null;
+
+  function setUserProps(props) {
+    if (connected && window.amplitude && window.amplitude.Identify) {
+      var id = new window.amplitude.Identify();
+      Object.keys(props).forEach(function (k) { id.set(k, props[k]); });
+      window.amplitude.identify(id);
+      renderLogEntry("(user properties)", props, true);
+    } else {
+      pendingProps = props;
+      renderLogEntry("(user properties)", props, false);
+    }
+  }
+
+  function flushUserProps() {
+    if (!pendingProps) return;
+    var p = pendingProps;
+    pendingProps = null;
+    setUserProps(p);
   }
 
   function flushQueue() {
@@ -838,13 +865,7 @@
       open_tasks_after: tasks.filter(function (t) { return !t.done; }).length
     });
 
-    // User properties describe the person, not the action.
-    if (connected && window.amplitude) {
-      var id = new window.amplitude.Identify();
-      id.set("tasks_created_total", totalCreated);
-      id.set("workshop_participant", true);
-      window.amplitude.identify(id);
-    }
+    setUserProps({ tasks_created_total: totalCreated, workshop_participant: true });
 
     titleEl.value = "";
     document.getElementById("due").value = "";
