@@ -1,0 +1,1187 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amplitude Workshop Talk Track</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..125,400..800;1,75..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300..600;1,400&display=swap">
+
+<style>
+:root {
+  --ground:   #FBFBFD;
+  --surface:  #FFFFFF;
+  --sunken:   #F1F3F8;
+  --line:     #DFE3ED;
+  --line-soft:#EBEEF5;
+  --text:     #14181F;
+  --dim:      #4E5869;
+  --faint:    #8A93A5;
+  --blue:     #1E4FD8;
+  --blue-soft:#E7ECFC;
+  --teal:     #04735A;
+  --teal-soft:#DFF2EC;
+  --amber:    #96490A;
+  --amber-soft:#FBEBDB;
+  --rose:     #A32017;
+
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --disp: "Archivo", var(--sans);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:   #0A0D13;
+    --surface:  #121721;
+    --sunken:   #171E29;
+    --line:     #2A3341;
+    --line-soft:#212936;
+    --text:     #EEF1F7;
+    --dim:      #9BA7B9;
+    --faint:    #6A7587;
+    --blue:     #7EA4FF;
+    --blue-soft:#17223E;
+    --teal:     #3FDDB2;
+    --teal-soft:#0D2B25;
+    --amber:    #FFAE64;
+    --amber-soft:#2E2010;
+    --rose:     #FF8A80;
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground:   #0A0D13;
+  --surface:  #121721;
+  --sunken:   #171E29;
+  --line:     #2A3341;
+  --line-soft:#212936;
+  --text:     #EEF1F7;
+  --dim:      #9BA7B9;
+  --faint:    #6A7587;
+  --blue:     #7EA4FF;
+  --blue-soft:#17223E;
+  --teal:     #3FDDB2;
+  --teal-soft:#0D2B25;
+  --amber:    #FFAE64;
+  --amber-soft:#2E2010;
+  --rose:     #FF8A80;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 940px; margin: 0 auto; padding: 56px 28px 120px; }
+
+/* ---------- masthead ---------- */
+
+.masthead { border-bottom: 2px solid var(--text); padding-bottom: 22px; margin-bottom: 34px; }
+.eyebrow {
+  font-family: var(--mono); font-size: 11.5px;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--faint); margin: 0 0 12px;
+}
+h1 {
+  font-family: var(--disp);
+  font-variation-settings: "wdth" 110, "wght" 800;
+  font-size: clamp(34px, 6vw, 54px);
+  line-height: 1.02; letter-spacing: -.03em;
+  margin: 0; text-wrap: balance;
+}
+.lede { font-size: 18.5px; color: var(--dim); font-weight: 300; margin: 16px 0 0; max-width: 66ch; }
+
+.meta-strip {
+  display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 22px;
+}
+.meta-strip span {
+  font-family: var(--mono); font-size: 11.5px;
+  letter-spacing: .06em; text-transform: uppercase;
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 5px 12px; color: var(--dim);
+}
+.meta-strip span.hot { border-color: var(--amber); color: var(--amber); }
+
+/* ---------- run of show ---------- */
+
+.ros { margin: 0 0 46px; }
+h2.sec {
+  font-family: var(--disp);
+  font-variation-settings: "wdth" 104, "wght" 750;
+  font-size: 26px; letter-spacing: -.02em;
+  margin: 46px 0 4px; padding-top: 10px;
+}
+h2.sec:first-of-type { margin-top: 26px; }
+.sec-note { font-size: 15px; color: var(--faint); margin: 0 0 18px; }
+
+table.ros-t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.ros-t th, table.ros-t td {
+  text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+}
+table.ros-t thead th {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--faint); font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+table.ros-t tbody th { font-weight: 600; width: 34%; }
+table.ros-t td { color: var(--dim); font-variant-numeric: tabular-nums; }
+table.ros-t td.n { font-family: var(--mono); font-size: 13.5px; white-space: nowrap; }
+table.ros-t tr.hands th, table.ros-t tr.hands td { background: var(--amber-soft); }
+
+/* ---------- act header ---------- */
+
+.act {
+  margin: 54px 0 0;
+  padding: 18px 0 0;
+  border-top: 2px solid var(--text);
+}
+.act .num {
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--blue); margin: 0 0 4px;
+}
+.act h2 {
+  font-family: var(--disp);
+  font-variation-settings: "wdth" 108, "wght" 800;
+  font-size: 32px; letter-spacing: -.025em; margin: 0;
+}
+.act .budget {
+  font-family: var(--mono); font-size: 12px; color: var(--faint);
+  letter-spacing: .06em; margin: 8px 0 0;
+}
+.act.hands { border-top-color: var(--amber); }
+.act.hands .num { color: var(--amber); }
+
+/* ---------- slide block ---------- */
+
+.slide-block {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 22px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+@media (max-width: 620px) { .slide-block { grid-template-columns: 1fr; gap: 10px; } }
+
+.slide-block .tab { }
+.slide-block .sn {
+  font-family: var(--mono); font-size: 12px; font-weight: 600;
+  color: var(--surface); background: var(--text);
+  border-radius: 6px; padding: 3px 0; text-align: center;
+  display: block; width: 46px;
+  font-variant-numeric: tabular-nums;
+}
+.slide-block .clock {
+  font-family: var(--mono); font-size: 11px; color: var(--faint);
+  display: block; width: 46px; text-align: center; margin-top: 5px;
+  letter-spacing: .02em;
+}
+.slide-block.amber .sn { background: var(--amber); color: var(--ground); }
+
+.slide-block h3 {
+  font-family: var(--disp);
+  font-variation-settings: "wdth" 100, "wght" 700;
+  font-size: 19.5px; letter-spacing: -.012em;
+  margin: 0 0 9px;
+}
+.slide-block p { margin: 0 0 11px; color: var(--dim); font-weight: 300; max-width: 68ch; }
+.slide-block p:last-child { margin-bottom: 0; }
+.slide-block p strong { color: var(--text); font-weight: 600; }
+.slide-block p em { font-style: italic; }
+.slide-block code {
+  font-family: var(--mono); font-size: 13.5px;
+  background: var(--sunken); padding: 1px 5px; border-radius: 4px;
+  color: var(--text);
+}
+
+.stage {
+  display: block;
+  font-family: var(--mono); font-size: 13px;
+  color: var(--teal); background: var(--teal-soft);
+  border-left: 2px solid var(--teal);
+  padding: 8px 12px; margin: 0 0 11px;
+  border-radius: 0 5px 5px 0;
+  max-width: 68ch;
+}
+.beat {
+  display: block;
+  font-family: var(--mono); font-size: 12.5px;
+  letter-spacing: .04em; text-transform: uppercase;
+  color: var(--faint); margin: 0 0 8px;
+}
+.cutnote {
+  display: block;
+  font-size: 14px; color: var(--amber);
+  background: var(--amber-soft);
+  border-left: 2px solid var(--amber);
+  padding: 8px 12px; margin: 11px 0 0;
+  border-radius: 0 5px 5px 0;
+  max-width: 68ch; font-weight: 400;
+}
+.ask {
+  display: block;
+  font-size: 15px; color: var(--blue);
+  background: var(--blue-soft);
+  border-left: 2px solid var(--blue);
+  padding: 8px 12px; margin: 0 0 11px;
+  border-radius: 0 5px 5px 0;
+  max-width: 68ch;
+}
+
+/* ---------- callout panels ---------- */
+
+.panel {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 10px; padding: 20px 22px; margin: 22px 0;
+}
+.panel h3 {
+  font-family: var(--disp);
+  font-variation-settings: "wdth" 102, "wght" 750;
+  font-size: 18px; margin: 0 0 10px; letter-spacing: -.01em;
+}
+.panel ul { margin: 0; padding-left: 20px; }
+.panel li { color: var(--dim); font-weight: 300; margin-bottom: 7px; }
+.panel li strong { color: var(--text); font-weight: 600; }
+.panel p { color: var(--dim); font-weight: 300; margin: 0 0 10px; }
+.panel p:last-child { margin-bottom: 0; }
+.panel code { font-family: var(--mono); font-size: 13.5px; background: var(--sunken); padding: 1px 5px; border-radius: 4px; }
+
+ol.plainlist, ul.plainlist { margin: 0; padding-left: 22px; }
+ol.plainlist li, ul.plainlist li { color: var(--dim); font-weight: 300; margin-bottom: 8px; }
+ol.plainlist li strong, ul.plainlist li strong { color: var(--text); font-weight: 600; }
+
+hr.hard { border: 0; border-top: 2px solid var(--text); margin: 54px 0 0; }
+
+.foot { margin-top: 40px; font-size: 14px; color: var(--faint); }
+
+a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+@media print {
+  body { background: #fff; color: #000; font-size: 11pt; }
+  .wrap { max-width: none; padding: 0; }
+  .slide-block, .act, .panel { break-inside: avoid; }
+  .act { break-before: page; }
+  .stage, .cutnote, .ask { border-left-width: 2px; }
+}
+</style>
+
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow">Presenter script · Amplitude end to end</p>
+  <h1>Talk track</h1>
+  <p class="lede">Everything to say, slide by slide, for the two-hour product practitioners workshop. Written to be spoken, not read aloud verbatim — the phrasing is a floor, not a script.</p>
+  <div class="meta-strip">
+    <span>63 slides</span>
+    <span>120 minutes</span>
+    <span>58 min tour, demo included</span>
+    <span class="hot">54 min hands on</span>
+    <span>8 min wrap</span>
+  </div>
+</header>
+
+<section class="ros">
+  <h2 class="sec">Run of show</h2>
+  <p class="sec-note">Cumulative clock assumes a prompt start. Press <code>T</code> in the deck to run the built-in timer; it shows the target end time for whichever act you're on.</p>
+  <table class="ros-t">
+    <thead><tr><th>Block</th><th>Slides</th><th>Length</th><th>Ends at</th></tr></thead>
+    <tbody>
+      <tr><th>Act 0 · Frame</th><td class="n">1–4</td><td class="n">5 min</td><td class="n">0:05</td></tr>
+      <tr class="hands"><th>How I use Amplitude · FBi</th><td class="n">5–8</td><td class="n">7 min</td><td class="n">0:12</td></tr>
+      <tr class="hands"><th>Demo · live in Amplitude</th><td class="n">9–10</td><td class="n">6 min</td><td class="n">0:18</td></tr>
+      <tr><th>Act 1 · Mental model</th><td class="n">11–16</td><td class="n">8 min</td><td class="n">0:26</td></tr>
+      <tr><th>Act 2 · Getting data in</th><td class="n">17–24</td><td class="n">8 min</td><td class="n">0:34</td></tr>
+      <tr><th>Act 3 · Data you can trust</th><td class="n">25–29</td><td class="n">5 min</td><td class="n">0:39</td></tr>
+      <tr><th>Act 4 · Understand</th><td class="n">30–38</td><td class="n">8 min</td><td class="n">0:47</td></tr>
+      <tr><th>Act 5 · Act on it</th><td class="n">39–43</td><td class="n">5 min</td><td class="n">0:52</td></tr>
+      <tr><th>Act 6 · Amplitude AI</th><td class="n">44–48</td><td class="n">4 min</td><td class="n">0:56</td></tr>
+      <tr><th>Act 7 · How it fits</th><td class="n">49–50</td><td class="n">2 min</td><td class="n">0:58</td></tr>
+      <tr class="hands"><th>Hands on · stations 1–6</th><td class="n">51–59</td><td class="n">54 min</td><td class="n">1:52</td></tr>
+      <tr><th>Wrap &amp; Q&amp;A</th><td class="n">60–63</td><td class="n">8 min</td><td class="n">2:00</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="panel">
+  <h3>Before anyone arrives</h3>
+  <ul>
+    <li><strong>Send the handout link in advance.</strong> Every code snippet they need is on it. Nobody should be transcribing from a projector.</li>
+    <li><strong>Rehearse the FBi section and the demo, and leave the tab open.</strong> The first eighteen minutes are your own material plus six live minutes in Amplitude at slide 9 — see both runbooks below. Know which funnel you're opening and which property you're grouping by <em>before</em> you're standing up. A demo project with real history is essential; an empty project makes a worse impression than no demo.</li>
+    <li><strong>Record the two FBi videos, and pick your demo replay in advance.</strong> Beat 3 of the demo depends on finding a session where someone visibly struggles. Don't hunt for one live — find it this evening and know how to get back to it.</li>
+    <li><strong>Open <code>todo-app.html</code> once yourself</strong> and connect it to a scratch project, so you can demo the finished thing in twenty seconds if the room needs to see the destination first.</li>
+    <li><strong>Check the room's wifi can reach <code>cdn.amplitude.com</code>.</strong> If corporate networking blocks it, the entire hands-on hour dies. Test this before people sit down, not at minute 62.</li>
+    <li><strong>Print or PDF the deck</strong> as a fallback — <code>Cmd-P</code> from <code>slides.html</code> gives one slide per page.</li>
+    <li><strong>Decide your cut line now.</strong> If you hit slide 38 (the end of Act 4) later than the 47 minute mark, you are cutting Act 6 down to Global Agent and MCP only. Decide that now, calmly, rather than at the time.</li>
+  </ul>
+</div>
+
+<div class="panel">
+  <h3>How to read this document</h3>
+  <p>Each block gives the slide number, the target clock, and what to cover. Three kinds of annotation appear inline:</p>
+  <span class="stage">A stage direction — something to do, not say.</span>
+  <span class="ask">A question to put to the room.</span>
+  <span class="cutnote">What to drop if you're running behind.</span>
+</div>
+
+<!-- ============================= ACT 0 ============================= -->
+
+<div class="act">
+  <p class="num">Act 0</p>
+  <h2>Frame</h2>
+  <p class="budget">Slides 1–4 · 5 minutes · ends at 0:05</p>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">1</span><span class="clock">0:00</span></div>
+  <div>
+    <h3>Cover — Amplitude, end to end</h3>
+    <span class="beat">Set expectations fast, then get out of the way</span>
+    <p>"Good morning. Two hours. The first hour is me showing you the whole of Amplitude — not a feature tour, a map, so that when someone says 'just put it in a cohort' you know what they mean. The second hour, you build a product, instrument it yourself, and analyse your own behaviour in your own Amplitude project."</p>
+    <p>"By the end you'll have built something and got data out of it."</p>
+    <span class="ask">Quick show of hands — who uses Amplitude weekly? Monthly? Who has never opened it? <em>Calibrate everything after this on what you see. If most hands stay down at "weekly", slow down Act 1 and take Act 4 more gently.</em></span>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">2</span><span class="clock">0:01</span></div>
+  <div>
+    <h3>What you walk out with</h3>
+    <p>"Three things. A map of the platform. Something real you built. And — the one I actually care about — a habit."</p>
+    <p>"The habit is asking <strong>'how would I know?'</strong> before you ask anyone to build anything. Most PMs ask it after. Asking it before is roughly the whole job."</p>
+    <p>"The middle one is why we're doing the second hour. Nobody has ever learned instrumentation from a slide. You learn it the first time your events don't show up and you have to work out why."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">3</span><span class="clock">0:02</span></div>
+  <div>
+    <h3>What you need</h3>
+    <p>"Quick housekeeping, because the second hour needs a few things working."</p>
+    <p>"A laptop with a browser. An Amplitude login — or nothing, we create a free account at station 1. A coding tool: Lovable, Claude Code or Cursor. Lovable needs nothing installed, so use that if you're not sure."</p>
+    <p>"And the handout — everything you'll need to copy is on it. Open it now rather than at the start of the exercise."</p>
+    <span class="stage">Give them thirty seconds to actually open the handout. If someone can't get to a coding tool, note who they are now — pair them with a neighbour later rather than discovering it at station 2.</span>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">4</span><span class="clock">0:03</span></div>
+  <div>
+    <h3>The loop diagram</h3>
+    <p>"Four stops. Instrument — SDKs, Autocapture, the taxonomy. Understand — charts, cohorts, session replay. Act — experiments, flags, guides, surveys. Learn — and note the dotted line."</p>
+    <p>"The dotted line is the one everybody skips. You run the experiment, you get the result, and then nothing changes about what you measure next time. The teams that get better over time are the ones where that return path actually happens."</p>
+    <p>"Everything in the next hour is one of these four boxes. When you lose the thread, ask which box we're in."</p>
+  </div>
+</div>
+
+<!-- ======================= HOW I USE AMPLITUDE ======================= -->
+
+<div class="act hands">
+  <p class="num">How I use Amplitude</p>
+  <h2>The FBi story</h2>
+  <p class="budget">Slides 5–8 · 7 minutes · ends at 0:12 · <strong>your own material — rehearse it</strong></p>
+</div>
+
+<div class="panel">
+  <h3>Why this section works</h3>
+  <p>It's your app, your findings, your numbers. That does two things a generic demo can't: it shows Amplitude working on something small and ordinary rather than a polished demo dataset, and it gives you the credibility of having actually used the thing you're teaching.</p>
+  <p>Keep the self-deprecating framing. <strong>A side project with 45 sessions that still surfaced something you'd missed</strong> is a better argument than a big product with clean data, because most of the room works on the former.</p>
+</div>
+
+<div class="panel">
+  <h3>The clips and the screenshots</h3>
+  <ul>
+    <li><strong>Both clips are in the deck already</strong>, embedded so they play from the local file and the published link alike. They're muted, looping, and restart whenever you land on slide 8.</li>
+    <li><strong>Slides 6 and 7 are the emails themselves</strong>, unedited screenshots rather than a retyped version. Worth saying out loud that they're untouched.</li>
+    <li><strong>Re-recorded a clip, or grabbed a better screenshot?</strong> Drop the file in next to <code>slides.html</code> using the same name and run <code>python3 inline-assets.py</code>.</li>
+  </ul>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">5</span><span class="clock">0:05</span></div>
+  <div>
+    <h3>FBi — the app</h3>
+    <p>"Before any theory, here's what this looks like on something real, and it's mine so I can be honest about it."</p>
+    <p>"I've been building an app for FBi — Free Broadcasting Inc, my local community radio station. People stream live, browse recorded shows, dig through the archive. Small app, not many users."</p>
+    <p>"I instrumented it early — SDK in, Autocapture on, Session Replay on — while I was still building. Then the <strong>Session Replay Agent</strong> started running on a schedule, watching real sessions, and emailing me what it found."</p>
+    <p>"What came back wasn't metrics for me to interpret. It was specific problems, with numbers attached and a suggested fix."</p>
+    <span class="stage">Keep this short — it's setup for the next two slides.</span>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">6</span><span class="clock">0:07</span></div>
+  <div>
+    <h3>Finding 1 — the directory</h3>
+    <span class="beat">The actual email. Give people a moment to read it.</span>
+    <p>"This is what landed in my inbox. I haven't tidied it up — that's the email."</p>
+    <p>"Four findings came back. First one: <strong>five levels of nesting before anyone can press play.</strong> If you want a recorded episode you're going five directory layers deep and scrolling alphabetical lists."</p>
+    <p>"It isn't just telling me it's deep. It's telling me it hit <strong>47% of discovery sessions — 21 out of 45</strong>. And the number that got my attention: average time to first play, <strong>118 seconds</strong>, against <strong>two seconds</strong> for the live stream."</p>
+    <p>"Then a suggested fix at the bottom — flatten the directory, put recent episodes in a carousel."</p>
+    <span class="stage">Don't read the card out. Point at the 47% and the 118-versus-2. Those two numbers do the work.</span>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">7</span><span class="clock">0:09</span></div>
+  <div>
+    <h3>Finding 2 — no search</h3>
+    <p>"Second finding, and this is the one worth talking about. <strong>There's no search bar anywhere in the app.</strong> No global search, no text input, no date filter. 82% of sessions — 37 out of 45 — people scanning alphabetical lists and backtracking to find a show or a host."</p>
+    <p>"I'm showing you this rather than a demo dataset because of what comes next. <strong>I built the app. I knew there was no search bar.</strong> It was on the list. What I didn't know was that 82% of sessions were visibly struggling for it, or that it was worth doing before the other things on that list."</p>
+    <p>"So the useful bit wasn't being told something was missing. It was being told what it was costing me."</p>
+    <span class="ask">Worth asking: who's got a known gap that's been on the list for six months? Everyone has one. Usually they don't know which of them is the 82%.</span>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">8</span><span class="clock">0:11</span></div>
+  <div>
+    <h3>What I changed</h3>
+    <span class="beat">Nothing on this slide but the two clips — it's yours to narrate</span>
+    <p>"So I fixed both. Same task in both clips: find a specific recorded show and play it."</p>
+    <p>"On the left, before — down through the categories, scrolling, backtracking. On the right, after: flattened directory, recent episodes on the top level, and a search bar."</p>
+    <p>"And it's still watching, so I'll find out whether that worked rather than assuming it did."</p>
+    <p>"One thing that didn't happen there: <strong>I didn't open a chart.</strong> It watched, told me what was wrong and how often, I changed the app. For a side project that's often all I need."</p>
+    <p>"When I do have a specific question it didn't think to ask, I go and look myself — which is the next few minutes."</p>
+    <span class="stage">The clips loop and restart every time you land on the slide, so leave them running while you talk. They pause when you move on.</span>
+  </div>
+</div>
+
+<!-- ============================= DEMO ============================= -->
+
+<div class="act">
+  <p class="num">Demo</p>
+  <h2>The same job, by hand</h2>
+  <p class="budget">Slides 9–10 · 6 minutes · ends at 0:18 · <strong>live in Amplitude</strong></p>
+</div>
+
+<div class="panel">
+  <h3>Demo runbook — rehearse this once</h3>
+  <p>The FBi section showed an agent doing the work on a schedule. This shows you doing it yourself, because that's what they'll do at station 5. <strong>Use a project with real history</strong> — either FBi or a demo project, whichever has better data.</p>
+  <ol class="plainlist">
+    <li><strong>Funnel (1.5 min).</strong> Open or build a funnel: signup → first key action → the moment of value. Land on one number and one obvious drop-off. Say the number out loud.</li>
+    <li><strong>Segment (1 min).</strong> Group by one property — platform, plan, channel. Show one segment doing meaningfully worse than the average.</li>
+    <li><strong>Watch (2 min).</strong> Click into the drop-off — Microscope, then a replay of someone who fell out. Stop talking and let the room watch for fifteen seconds.</li>
+    <li><strong>Act (1.5 min).</strong> Save those users as a cohort. Show — don't build — where it goes next: an experiment audience, or a survey target.</li>
+  </ol>
+  <p><strong>Optional, if the clock allows:</strong> before building anything, hit <code>⌘⇧K</code> and ask Global Agent the question in plain English. Costs ninety seconds and sets up Act 6.</p>
+  <p><strong>If it can't run:</strong> narrate the four beats from slide 9 and say plainly that it's not cooperating. Don't improvise a funnel on data you haven't checked — a broken-looking chart teaches the wrong lesson. Promise them the real thing at station 5.</p>
+  <p><strong>Running long?</strong> Cut the segment beat, not the replay. The replay is what earns the demo.</p>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">9</span><span class="clock">0:12</span></div>
+  <div>
+    <h3>Demo — the question</h3>
+    <span class="beat">Put the slide up, then go to the browser and leave it up</span>
+    <p>"That was an agent doing the work for me on a schedule. Now the same job by hand, because that's what you'll be doing in the second hour."</p>
+    <p>"Ordinary question, the kind you'd get asked in a Monday meeting: <strong>people are signing up — are they getting to value?</strong> Four beats: measure, segment, watch, act. I'll call them out as I go."</p>
+    <span class="stage">Switch to Amplitude and run the four beats from the runbook. Narrate what you're clicking — the point they need to see is that it's a handful of clicks, not a query language.</span>
+    <span class="stage">During the replay: stop talking. Fifteen seconds of the room watching someone struggle is worth more than anything you'd say over it.</span>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">10</span><span class="clock">0:16</span></div>
+  <div>
+    <h3>Demo — what you just saw</h3>
+    <p>"Back to the slide. Three of those were <strong>understand</strong> — the funnel told me where, the segment told me who, the replay told me why. The fourth was <strong>act</strong> — the cohort is a live audience I can experiment on or message, and it maintains itself."</p>
+    <p>"So you've now seen two routes to the same place. The agent found the FBi problems without me asking. This is what I do when I've got a specific question."</p>
+    <p>"Both need the same thing underneath, and this is the bridge into the rest of the hour: <strong>events named sensibly, firing in the right place, with the right properties on them.</strong> If the funnel step had been called <code>btn_click_2</code>, or the property I segmented on hadn't been there, neither route works. The agent can only see what's been captured."</p>
+    <p>"That part is the PM's job rather than engineering's. So that's where we go next."</p>
+    <span class="cutnote">If the demo overran, land only the last two paragraphs. The "it needed good instrumentation" point is the bridge into Act 1 and you can't skip it.</span>
+  </div>
+</div>
+
+<!-- ============================= ACT 1 ============================= -->
+
+<div class="act">
+  <p class="num">Act 1</p>
+  <h2>The mental model</h2>
+  <p class="budget">Slides 11–16 · 8 minutes · ends at 0:26</p>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">11</span><span class="clock">0:18</span></div>
+  <div>
+    <h3>Act 1 divider</h3>
+    <p>"Ten minutes on the data model. This is the least glamorous part of the workshop and the highest leverage. Every confusing conversation you have ever had about analytics traces back to somebody being fuzzy on one of the next five words."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">12</span><span class="clock">0:19</span></div>
+  <div>
+    <h3>Five nouns</h3>
+    <p>"The entire data model. Five nouns. That's it."</p>
+    <p>"<strong>Event</strong> — something a user did. A verb, past tense. Task Created. Song Played. <strong>Event property</strong> — a detail about that action. Which genre. Which priority. <strong>User</strong> — the person. <strong>User property</strong> — a detail about the person, not the action. Their plan, their country. <strong>Session</strong> — a contiguous stretch of use."</p>
+    <p>"Every chart, cohort, experiment and replay in this product is a query over those five things. When Amplitude feels big, come back here — it's five nouns and a lot of user interface."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">13</span><span class="clock">0:20</span></div>
+  <div>
+    <h3>One event, dissected</h3>
+    <p>"That's all an event is. Seven fields. What happened, who did it, on what device, in which session, when, plus two bags of properties."</p>
+    <p>"Worth sitting with, because of the line at the bottom: <strong>charts don't lie, instrumentation does.</strong> When a number looks wrong six months from now, it's almost never the chart. It's that one of these seven fields was wrong at the moment of capture, and no amount of clever analysis fixes it after the fact."</p>
+    <span class="stage">Point at <code>session_id</code> and <code>device_id</code> specifically. These are the two nobody thinks about until they cause a problem.</span>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">14</span><span class="clock">0:22</span></div>
+  <div>
+    <h3>Event property vs user property</h3>
+    <p>"This is the distinction people get wrong, and it costs real money."</p>
+    <p>"An event property describes <strong>the occurrence</strong>. Priority high on this task, low on the next. It's frozen at the moment it happened. A user property describes <strong>the person right now</strong> — and it gets overwritten. Latest value wins."</p>
+    <p>"One thing to watch for. User properties are <strong>not historical</strong>. If you segment last quarter's funnel by plan, you don't get 'what plan were they on then'. You get 'what plan are they on today'. So everyone who upgraded last month retroactively appears to have always been a pro user, and your conversion analysis is wrong without looking wrong."</p>
+    <p>"The fix is dull but reliable: when you need the value <em>at the time of the event</em>, put it on the event too. Slightly redundant, saves a lot of confusion later."</p>
+    <span class="cutnote">If short: keep the trap, drop the two columns. The trap is the whole slide.</span>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">15</span><span class="clock">0:23</span></div>
+  <div>
+    <h3>Identity</h3>
+    <p>"Three IDs. <strong>Device ID</strong> is generated for you and follows the browser or app install — that's how anonymous users work. <strong>User ID</strong> is set by you, on login, and should be a stable internal ID, never an email, because emails change. <strong>Amplitude ID</strong> is the resolved identity that stitches those together into one person."</p>
+    <p>"Two ways this goes wrong, and both are on the slide because I have seen both cost a team a quarter."</p>
+    <p>"Set the user ID too early — before you actually know who someone is — and you merge strangers into one person. Your counts inflate and your retention becomes fiction. Never set it at all, and one human on a laptop, a phone and a tablet becomes three users. Your DAU looks wonderful and your retention looks broken."</p>
+    <span class="ask">Anyone had a retention number they didn't believe? Nine times in ten this is why.</span>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">16</span><span class="clock">0:25</span></div>
+  <div>
+    <h3>Why event-based, not page-based</h3>
+    <p>"Quickly, because most of you came from Google Analytics at some point."</p>
+    <p>"Read down the questions. 'How many people used the feature' — page-based, you proxy it with a URL and hope. Event-based, you count the event. 'Do they come back' — page-based gives you sessions, not people."</p>
+    <p>"The bottom row is the practical one. A single-page app, a mobile app, anything with a modal — pages barely exist, so URL-based measurement doesn't have much to work with. That's largely why the industry moved."</p>
+    <span class="cutnote">This whole slide is cuttable if the room is already Amplitude-native. Say one sentence and move on.</span>
+  </div>
+</div>
+
+<!-- ============================= ACT 2 ============================= -->
+
+<div class="act">
+  <p class="num">Act 2</p>
+  <h2>Getting data in</h2>
+  <p class="budget">Slides 17–24 · 8 minutes · ends at 0:34</p>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">17</span><span class="clock">0:26</span></div>
+  <div>
+    <h3>Act 2 divider</h3>
+    <p>"Now — how does data actually get in. You'll do this yourself in an hour, so pay slightly more attention than usual."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">18</span><span class="clock">0:27</span></div>
+  <div>
+    <h3>Amplitude writes the prompt</h3>
+    <span class="beat">The headline of this act. Land it properly.</span>
+    <p>"Here's how you'll actually do this in an hour, and it's the thing I most want you to take away from Act 2."</p>
+    <p>"<strong>You don't write the instrumentation. Amplitude writes the prompt, and you paste it into your AI tool.</strong>"</p>
+    <p>"That's the text on screen. It's not something I wrote — it's generated by Amplitude. It tells the tool to install the right browser package for whatever framework you're using, initialise once, keep it client-side, turn on Autocapture for attribution, page views, sessions, element interactions, forms and downloads, and enable Session Replay."</p>
+    <p>"And critically — see the API key line. In Amplitude there's a button in that code block that <strong>injects your real key into the text before you copy it</strong>. So the prompt you carry away is already wired to your project."</p>
+    <p>"Where you find it: the JavaScript quickstart, on the tab marked <strong>AI Prompt</strong>. It's in the in-product onboarding, and it's also on the docs quickstart page — either works."</p>
+    <p>"So the whole instrumentation job becomes: copy a prompt out of Amplitude, paste it into Lovable or Cursor or Claude Code, read what it did. That's station 3."</p>
+    <span class="ask">Worth asking: who's waited more than a sprint for basic analytics instrumentation? Most rooms have a few hands.</span>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">19</span><span class="clock">0:28</span></div>
+  <div>
+    <h3>What each install includes</h3>
+    <p>"For the browser there are three ways in, and they are <strong>not</strong> interchangeable, which is the point of this slide."</p>
+    <p>"The <strong>Unified Script</strong> is one script tag from Amplitude's CDN. Amplitude controls the version, which means they can fix bugs without you shipping a release. The <strong>Unified SDK</strong> is an npm package — you control the version in package.json, which teams with strict change management need. The <strong>GTM template</strong> is for teams who already live in Tag Manager."</p>
+    <p>"The bit that catches people is that <strong>the bundled products differ.</strong> The Script brings Web Experiment — the visual editor. The npm package brings Feature Experiment — code-based flags. So an install decision in week one determines which kind of experimentation you can do in month six. Worth choosing on that rather than preference."</p>
+    <p>"Relevant to the exercise: the prompt we just looked at says 'install the correct browser package for this project', so <strong>the AI picks for you</strong>. Which is fine and fast — but it means you should look at what it chose, because that choice has consequences six months out. That's part of the review at station 3."</p>
+    <span class="cutnote">If short: read the "who controls versions" column, say one line about the bundling difference, move on. Forty seconds.</span>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">20</span><span class="clock">0:29</span></div>
+  <div>
+    <h3>The one-liner</h3>
+    <span class="beat">Give it a beat before explaining</span>
+    <p>"And if you don't want an AI tool touching your codebase at all — that's the installation. Not a snippet of it. All of it."</p>
+    <p>"One script tag and you get: page views, sessions, clicks, form interactions, downloads, web vitals and full marketing attribution — before you write a single track call. Plus Session Replay on by default, and Web Experiment. It self-initialises; you add an explicit init call only when you want to control the autocapture options yourself."</p>
+    <p>"So there are two honest routes to instrumented: <strong>paste a prompt, or paste a line.</strong> Which means the thing to internalise as a PM is this: <strong>'we need engineering time to get started' is no longer true.</strong> Either route is something anyone in this room could ship this afternoon."</p>
+    <p>"Getting the <em>right</em> data in is still real work, and it's mostly yours rather than engineering's — which is what Act 3 is about."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">21</span><span class="clock">0:30</span></div>
+  <div>
+    <h3>Autocapture</h3>
+    <p>"This is what that one line gets you. Page views with full path and referrer, session start and end, every element click with its text and selector, form started and submitted, file downloads, network requests with status codes, and Core Web Vitals."</p>
+    <p>"On the right — attribution, also free. All five UTM parameters, referrer, and click IDs for Google, Meta, LinkedIn, TikTok, X, Microsoft and Reddit. First-touch <em>and</em> multi-touch."</p>
+    <p>"Same capability on iOS, Android and Flutter, though the mobile SDKs default to capturing less — you have to switch the options on explicitly."</p>
+    <p>"But be clear about the limit. Autocapture answers <strong>'what is happening on our site'</strong>. It cannot answer <strong>'did the user succeed at the thing our business depends on'</strong>. That always needs an event you chose and named. You want both. Teams that think Autocapture means they've finished are the ones with six thousand events and no answers."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">22</span><span class="clock">0:31</span></div>
+  <div>
+    <h3>Visual labeling</h3>
+    <p>"Because Autocapture already recorded every element interaction, you can open a visual editor, click a button on your own page, and define an event that targets it. No code. No deploy. No ticket."</p>
+    <p>"And the good part — <strong>it works retroactively.</strong> The raw interactions were captured from the day instrumentation went live, so a label you create this afternoon has history behind it. You can answer a question about last month, today."</p>
+    <p>"This is the closest thing to a free lunch in this product. It's also the feature most teams don't know exists, so they file a ticket and wait two sprints for something they could have done in four minutes."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">23</span><span class="clock">0:32</span></div>
+  <div>
+    <h3>Beyond the browser</h3>
+    <p>"Briefly, because the browser is one source of many. Client SDKs for every platform. Server SDKs plus a plain HTTP API for anything else. If you already have Segment or mParticle, you route what you've got — you don't reinstrument. And warehouse sources, so you can backfill years of history from your source of truth."</p>
+    <p>"The decision worth understanding is <strong>client-side versus server-side</strong>, and it's not a technical detail."</p>
+    <p>"Client-side sees the interface — hovers, rage clicks, what the user actually experienced. Server-side sees what really happened — the payment that settled, the job that ran. Money events usually belong server-side, interface events client-side. Most mature setups do both."</p>
+    <span class="cutnote">Cut to two sentences if you're behind. The client/server distinction is the only part they'll use.</span>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">24</span><span class="clock">0:33</span></div>
+  <div>
+    <h3>Destinations</h3>
+    <p>"Data flows back out too. Event streaming forwards events to warehouses, ad platforms, marketing tools. And cohort sync, which is the interesting one."</p>
+    <p>"You define 'users who tried the feature twice and stopped' once, in Amplitude. That audience syncs to Braze or Iterable or Meta, and it stays live — membership updates as behaviour changes."</p>
+    <p>"A cohort that only lives in a chart tells you something. The same cohort synced into your messaging tool lets you do something about it."</p>
+  </div>
+</div>
+
+<!-- ============================= ACT 3 ============================= -->
+
+<div class="act">
+  <p class="num">Act 3</p>
+  <h2>Data you can trust</h2>
+  <p class="budget">Slides 25–29 · 5 minutes · ends at 0:39</p>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">25</span><span class="clock">0:34</span></div>
+  <div>
+    <h3>Act 3 divider</h3>
+    <p>"Seven minutes on governance. I know. Stay with me, because this is the part that is unambiguously your job and nobody else's."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">26</span><span class="clock">0:35</span></div>
+  <div>
+    <h3>Why naming matters</h3>
+    <p>"If your events are called <code>btn_click_2</code> and <code>Checkout Started</code> and <code>checkout_start_v3</code>, every conversation about checkout starts with working out which one people mean. That repeats in every meeting for as long as those events exist."</p>
+    <p>"And it won't get fixed for you, because from an engineer's side all three names work fine. They're only a problem for the people trying to answer questions later."</p>
+    <p>"The rest of this act is the tooling that keeps names under control. Choosing them is the product decision."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">27</span><span class="clock">0:36</span></div>
+  <div>
+    <h3>Tracking plan and branches</h3>
+    <p>"The tracking plan is the contract. Every event, every property, types, descriptions, owners — written <em>before</em> the code, not reconstructed archaeologically afterwards. It doubles as the documentation nobody otherwise writes."</p>
+    <p>"And branches. This is version control for your event schema — propose changes on a branch, review them, merge. Exactly the model your engineers already use for code, which means it's a workflow they'll actually respect."</p>
+    <p>"Practical value: 'who added this event and why' has an answer."</p>
+    <p>"Every organisation I've seen with messy Amplitude data skipped this step. And every one of them can name the exact quarter it happened."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">28</span><span class="clock">0:37</span></div>
+  <div>
+    <h3>Guardrails and fixing the past</h3>
+    <p>"Three columns. <strong>Prevent</strong> — schema protection rejects anything not in the plan, so bad data never lands. <strong>Detect</strong> — observability on incoming volumes and types, so you find out a release broke tracking in a day, not in three weeks when someone opens a dashboard. <strong>Repair</strong> — and this is the one worth remembering."</p>
+    <p>"<strong>Transformations let you rename, merge and reshape events retroactively</strong>, without touching raw data. Derived properties let you compute a new property from existing ones after the fact. Lookup tables join in reference data by key."</p>
+    <p>"Which is worth knowing, because <strong>a badly named event isn't a permanent mistake.</strong> Teams stall for weeks on a taxonomy assuming it is. Ship it, learn, fix it."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">29</span><span class="clock">0:38</span></div>
+  <div>
+    <h3>What this means for you</h3>
+    <p>"Five things, and none of them are engineering work."</p>
+    <p>"<strong>Naming</strong> — pick a convention, Object then Action, title case, past tense, and defend it. Task Created. Not taskCreate, not create-task, not TASK_ADD, and definitely not all four. <strong>Descriptions</strong> — one sentence per event, written for the colleague who finds it in eighteen months. That colleague is you. <strong>Categories</strong>, so the list stays navigable past event fifty. <strong>Ownership</strong> — a name against every event, because unowned events rot."</p>
+    <p>"And the hardest one: <strong>deciding what not to track.</strong> Every event you add is a thing to maintain, explain and pay for. The instinct to track everything feels responsible and produces a swamp."</p>
+    <p>"If you don't do these, they don't happen. And the cost lands on whoever tries to answer a question next quarter."</p>
+  </div>
+</div>
+
+<!-- ============================= ACT 4 ============================= -->
+
+<div class="act">
+  <p class="num">Act 4</p>
+  <h2>Understanding what happened</h2>
+  <p class="budget">Slides 30–38 · 8 minutes · ends at 0:47 · <strong>tight — the demo already covered funnel, segment and replay</strong></p>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">30</span><span class="clock">0:39</span></div>
+  <div>
+    <h3>Act 4 divider</h3>
+    <p>"Fourteen minutes, the biggest block, and the part you'll use every day."</p>
+    <span class="stage">If it helps the room, switch to a live Amplitude tab for parts of this act rather than staying on slides. A real chart with real data beats a bullet. Keep an eye on the clock if you do — live demo always runs long.</span>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">31</span><span class="clock">0:40</span></div>
+  <div>
+    <h3>Chart picker</h3>
+    <p>"The single most useful reframe: <strong>start from the question, not the chart.</strong> People open Amplitude, pick a chart type they recognise, and then bend their question to fit it. Backwards."</p>
+    <p>"'How many, and who' — Event Segmentation. 'Where do they fall out' — Funnel. 'Do they come back' — Retention. 'What do they actually do' — Journeys, which shows you real observed paths including the ones you never designed. 'Several metrics at once' — Data Tables."</p>
+    <p>"Learn those five properly and you can answer perhaps eighty percent of product questions. The rest of the library handles the exceptions."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">32</span><span class="clock">0:41</span></div>
+  <div>
+    <h3>Segmentation and funnel</h3>
+    <p>"The two you'll open every day."</p>
+    <p>"On segmentation, the thing to get right is <strong>choosing your measurement deliberately</strong>. Uniques, totals, and average per user answer completely different questions, and picking the wrong one is the most common way to be confidently wrong. Totals go up when your heaviest user gets busier. Uniques don't."</p>
+    <p>"On funnels — ordered or any-order, steps you can mark optional, conversion windows you set, and conversion drivers that tell you what correlates with getting through."</p>
+    <p>"One common mistake worth flagging: <strong>a conversion window shorter than the real behaviour.</strong> If people take ten days to decide, a seven-day window shows a drop-off that isn't there, and someone goes and solves a problem that doesn't exist. Check the window."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">33</span><span class="clock">0:42</span></div>
+  <div>
+    <h3>Retention</h3>
+    <p>"If I could make you good at one chart, it's this one. Retention is the only chart that tells you whether you built something people actually want."</p>
+    <p>"Three things. <strong>Pick your interval honestly</strong> — daily retention on a product people use weekly will always look broken, and you'll go and 'fix' a problem you invented. Use the usage interval analysis to find the product's natural rhythm first."</p>
+    <p>"<strong>Read the curve, not day one.</strong> What matters is whether it flattens. A flat tail means a real habit formed. A curve heading for zero means you rented attention. Day-one retention is mostly a measure of how good your onboarding email was."</p>
+    <p>"<strong>Compare cohorts.</strong> Retention by signup month, by channel, by first action — that's where anything actionable lives. Aggregate retention just tells you the weather."</p>
+    <p>"Related charts on the same shelf: Lifecycle, Stickiness, and Engagement Matrix — which is the fastest way to find features nobody uses."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">34</span><span class="clock">0:43</span></div>
+  <div>
+    <h3>The rest of the shelf</h3>
+    <span class="beat">Deliberately fast — this is a "these exist" slide</span>
+    <p>"Fast, because you don't need these today, you need to know they exist. Journeys for observed paths. Compass for which early behaviour predicts long-term retention — that's your a-ha moment. Personas clusters users by behaviour rather than demographics you guessed. Revenue LTV. Impact Analysis. Data Tables for the deep multi-dimensional cuts. And Amplitude SQL when the UI can't express what you need."</p>
+    <p>"The one I'd single out is the last: <strong>Microscope</strong>. On any chart, click any data point and see the actual users and events behind it."</p>
+    <p>"Worth doing habitually. Before a number goes in a deck, click into it and look at a few real users. It catches things surprisingly often, and better you than someone in the meeting."</p>
+    <span class="cutnote">First cut if you're behind. Name three, land Microscope, move on. Thirty seconds.</span>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">35</span><span class="clock">0:44</span></div>
+  <div>
+    <h3>Cohorts</h3>
+    <p>"Cohorts are worth more attention than most teams give them."</p>
+    <p>"A behavioural cohort is a <strong>saved definition, not a list</strong>. 'Created three or more tasks but never completed one, in the last fourteen days.' Membership is live — recalculated as behaviour changes. Someone completes a task, they drop out."</p>
+    <p>"You build it once. Then you use it as a filter on any chart, as an experiment audience, as a survey target, and synced out to your messaging tools."</p>
+    <p>"One good cohort definition tends to get reused across analysis, experimentation and messaging for years, which is why they're worth spending time on."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">36</span><span class="clock">0:45</span></div>
+  <div>
+    <h3>Session Replay</h3>
+    <p>"The workflow that matters is on the left, and it's four steps. See a drop-off in a funnel. Click through to replays <em>of the users who dropped</em>. Watch four of them. The cause is often obvious within a couple of minutes."</p>
+    <p>"Friction Monitor surfaces rage clicks, dead clicks and error clicks automatically, so you don't have to go looking. There are proper privacy controls — mask elements, honour consent. And heatmaps for aggregate attention."</p>
+    <p>"The framing I'd leave you with: quantitative tells you <strong>where</strong> and <strong>how many</strong>. Replay tells you <strong>why</strong>. Neither is sufficient."</p>
+    <p>"If you go from a number straight to a solution without watching anyone, it's easy to build a good fix for the wrong problem."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">37</span><span class="clock">0:46</span></div>
+  <div>
+    <h3>Sharing</h3>
+    <p>"Getting it out of your head. Dashboards are the team's shared instrument panel — filterable, subscribable. Spaces keep work findable. Slack and Teams integrations for scheduled digests, and external links for stakeholders without a seat."</p>
+    <p>"<strong>Notebooks are the underrated one.</strong> Charts plus narrative. A chart shows a number; a notebook shows a number, what you think it means, and what you propose to do about it."</p>
+    <p>"A chart on its own rarely changes anyone's mind."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">38</span><span class="clock">0:46</span></div>
+  <div>
+    <h3>Alerting</h3>
+    <p>"Last one in this act. Stop watching dashboards."</p>
+    <p>"Anomaly and Forecast learns the normal shape of a metric including seasonality, so it flags genuine departures rather than every Monday. Monitors push to Slack, Teams, email or a webhook. And Root Cause Analysis takes a spike or dip and automatically finds which segments or platforms account for it."</p>
+    <p>"The point: <strong>a dashboard nobody opens is worse than no dashboard</strong>, because it creates the feeling of being informed. Set alerts on the few metrics you'd actually act on, and stop checking the rest by hand."</p>
+    <span class="stage">Clock check. You should be at roughly 47 minutes. If you're past 50, cut Act 6 to slides 45 and 47 only — Global Agent and MCP.</span>
+  </div>
+</div>
+
+<!-- ============================= ACT 5 ============================= -->
+
+<div class="act">
+  <p class="num">Act 5</p>
+  <h2>Doing something about it</h2>
+  <p class="budget">Slides 39–43 · 5 minutes · ends at 0:52</p>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">39</span><span class="clock">0:47</span></div>
+  <div>
+    <h3>Act 5 divider</h3>
+    <p>"So you understand what happened. Now the third box in the loop — doing something about it. Eight minutes."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">40</span><span class="clock">0:48</span></div>
+  <div>
+    <h3>Feature Experiment</h3>
+    <p>"Flags and experiments are the same system, which is more useful than it sounds."</p>
+    <p>"Flags are release control. Ship code dark, turn it on for one percent, then fifty. Target by cohort or property. Kill switch when it goes wrong. And stale flag management, because otherwise you accumulate four hundred flags and nobody dares delete any."</p>
+    <p>"Experiments are the same targeting machinery plus <strong>goal metrics decided in advance</strong> — which is the whole discipline. Sequential testing means peeking early doesn't invalidate your result, which matters because everyone peeks. Set a minimum detectable effect and you get an honest duration estimate <em>before</em> you start, which is how you find out the test you wanted needs eleven weeks."</p>
+    <p>"One implementation choice worth knowing: <strong>local evaluation</strong> decides in your own process with no network call — fast, good server-side. <strong>Remote</strong> means Amplitude decides, which you need for large cohort targeting. Your engineers will ask; now you know what they mean."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">41</span><span class="clock">0:49</span></div>
+  <div>
+    <h3>Web vs Feature Experiment</h3>
+    <p>"Read the 'who runs it' row. Web Experiment is a visual editor on your live page — a PM, a marketer or a designer can run one, no deploy. Feature Experiment is code behind a flag, so it needs an engineer."</p>
+    <p>"So: copy, layout, CTAs, pricing pages, redirects — Web. Real functionality, algorithms, anything on the backend — Feature. The ceiling on Web Experiment is whatever you can change in the DOM."</p>
+    <p>"And back to the install choice: the <strong>Script</strong> brings Web Experiment, the <strong>npm package</strong> brings Feature Experiment. That install choice from earlier decided which of these you can run."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">42</span><span class="clock">0:50</span></div>
+  <div>
+    <h3>Guides and Surveys</h3>
+    <p>"In-product messaging and surveys. Tooltips, modals, banners, checklists, walkthroughs. Surveys — NPS, CSAT, open text — fired at the moment the behaviour happens rather than a week later by email, so the response rates hold up."</p>
+    <p>"The third card is why it matters <em>here</em> rather than in a standalone tool. <strong>You can target any behavioural cohort.</strong> 'Users who abandoned this flow twice' is a valid audience — because analytics and messaging are the same system, sharing the same identity."</p>
+    <p>"Also: throttling so you don't nag, localisation, conditional logic, and you can A/B test the guide itself. And responses come back as data you can segment on — qualitative feedback joined to actual behaviour, which is rare and useful."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">43</span><span class="clock">0:51</span></div>
+  <div>
+    <h3>The loop closes</h3>
+    <p>"And here's where it closes. Every experiment assignment is <strong>an event</strong> — so you analyse exposures in any chart, like anything else. Survey answers land as events and properties, so 'detractors' becomes a cohort you can follow through the product. Guide interactions tell you whether your onboarding actually onboards. And cohorts sync out to the tools that act on them."</p>
+    <p>"One system, one identity, one event stream. That's the honest argument for a platform over four separate tools — <strong>not that each piece is individually better, but that the loop closes without a data engineering project.</strong> Stitching four vendors together is where this normally dies."</p>
+  </div>
+</div>
+
+<!-- ============================= ACT 6 ============================= -->
+
+<div class="act">
+  <p class="num">Act 6</p>
+  <h2>Amplitude AI</h2>
+  <p class="budget">Slides 44–48 · 4 minutes · ends at 0:56 · <strong>short — you demoed the Session Replay Agent up front</strong></p>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">44</span><span class="clock">0:52</span></div>
+  <div>
+    <h3>Act 6 divider</h3>
+    <p>"Eight minutes on the AI layer. I'll be specific about what it actually does rather than waving at it, because there's a lot of noise in this category."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">45</span><span class="clock">0:53</span></div>
+  <div>
+    <h3>Global Agent</h3>
+    <span class="stage">Best done live. Command-Shift-K in your own project, ask one real question, let them watch it build the chart. Far more convincing than the slide.</span>
+    <p>"Global Agent is on every page. Command-Shift-K."</p>
+    <p>"Four things make it not-a-chatbot. It <strong>knows your context</strong> — 'why did this dip' works, because it can see the chart you're looking at. It's <strong>grounded in your data</strong>, and every claim links to the chart that backs it, so you can check its work. It <strong>takes actions</strong> — builds charts, creates cohorts, edits dashboards and notebooks. And it <strong>knows your team's existing work</strong>, so it searches for prior analyses before making a fifth duplicate."</p>
+    <p>"The mode I'd point you at is <strong>getting oriented in an unfamiliar project</strong>. You inherit a product area — what events exist, what does the team actually look at, is there prior work on checkout. Those questions normally take a lot of asking around."</p>
+    <p>"Still validate anything important. It links its sources precisely so you can."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">46</span><span class="clock">0:54</span></div>
+  <div>
+    <h3>Specialized Agents</h3>
+    <p>"Global Agent waits for you to ask. Specialized Agents don't — they run on a schedule."</p>
+    <p>"Four of them. <strong>Dashboard Agent</strong> watches every chart on a dashboard and reports meaningful changes, with root-cause analysis. <strong>Session Replay Agent</strong> watches replays at scale and hands you friction themes plus a playlist of the clips that matter — which is the thing none of us have time to do manually. <strong>Website Conversion Agent</strong> monitors signup and checkout and proposes experiments. <strong>Customer Feedback Agent</strong> themes surveys and tickets and joins them back to behaviour."</p>
+    <p>"Output lands in the Agent Inbox, or email, or a Slack channel."</p>
+    <p>"And read the guardrails, because they're the part that matters for adoption. <strong>Nothing user-facing happens without human approval.</strong> Agents inherit your permissions and data access controls — an agent can't see data you can't. Admins can audit all of it."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">47</span><span class="clock">0:55</span></div>
+  <div>
+    <h3>MCP</h3>
+    <p>"This one is directly relevant to what you're about to do."</p>
+    <p>"MCP connects Amplitude to your coding tool — Claude Code, Cursor, Lovable, ChatGPT and others. You ask about funnels, cohorts and experiments without leaving your editor. OAuth, about two minutes to set up, and it inherits <em>your</em> permissions — it grants no extra access, ever."</p>
+    <p>"Why a PM should care: the AI writing your feature can see how the last one performed. 'What should I instrument here?' gets answered against your real taxonomy instead of a generic guess."</p>
+    <p>"<strong>You can use this in the exercise</strong> — it'll help write your tracking code, and it'll use your actual event names. Verify it's working by asking your tool 'what Amplitude projects can I access?' If you get a list, you're connected."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">48</span><span class="clock">0:55</span></div>
+  <div>
+    <h3>Analytics for AI products</h3>
+    <p>"Quickly, and then we're done with the tour. The flip side — analytics <em>for</em> products that have AI in them."</p>
+    <p>"<strong>Agent Analytics</strong> is a purpose-built taxonomy for products with agents in them: conversations, tool calls, resolution, cost, where they fail. <strong>AI Feedback</strong> themes qualitative feedback across surveys, tickets and reviews. <strong>AI Visibility</strong> shows how your brand appears in LLM answers — effectively SEO for the era where people ask a model instead of searching."</p>
+    <p>"If you're shipping anything with an LLM in it, the useful question shifts from whether someone clicked to whether the agent resolved what they came for. That's harder to instrument, which is why there's tooling for it."</p>
+    <span class="cutnote">Safe cut. If you're behind, skip entirely and go to slide 49.</span>
+  </div>
+</div>
+
+<!-- ============================= ACT 7 ============================= -->
+
+<div class="act">
+  <p class="num">Act 7</p>
+  <h2>How it fits</h2>
+  <p class="budget">Slides 49–50 · 2 minutes · ends at 0:58</p>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">49</span><span class="clock">0:56</span></div>
+  <div>
+    <h3>Architecture — the whole thing on one slide</h3>
+    <span class="beat">Slow down. This is the slide people photograph.</span>
+    <p>"Everything from the last hour, in five columns. Sources on the left — every way data gets in, plus Autocapture. The data layer, which is identity resolution, the tracking plan, governance, transformations — the part that makes it trustworthy. Understand: charts, cohorts, replay, dashboards, agents. Act: experiments, flags, guides, surveys. And out: streaming, cohort sync, export."</p>
+    <p>"The colours match the loop from the start. Blue is structure, green is understanding, amber is action."</p>
+    <p>"The amber dotted line along the bottom is the bit worth pointing at. <strong>Exposures, survey responses and synced cohorts come back in as new events.</strong> The output of acting becomes the input to understanding — that's what makes it a platform rather than a folder of tools."</p>
+    <span class="stage">Pause here. Let them photograph it.</span>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">50</span><span class="clock">0:57</span></div>
+  <div>
+    <h3>Where a PM lives</h3>
+    <p>"Realistically, where do you spend your time on that diagram."</p>
+    <p>"<strong>Weekly, always</strong> — charts, cohorts, replay. Answering questions, checking whether last month's release did what you claimed, watching four users struggle. <strong>Per release</strong> — the tracking plan and the experiment. Deciding what to measure before the build. <strong>Quarterly</strong> — taxonomy hygiene. Pruning, renaming, retiring dashboards that lie."</p>
+    <p>"Writing SDK code isn't on that list. You need to understand instrumentation well enough to specify it, review it and spot when it's wrong — you very rarely need to write it."</p>
+    <p>"Which is what the next hour is for. Two minute break — get a coffee, open your laptop, and I'll see you back here."</p>
+    <span class="stage">Take the break. Do not skip it — people need to open laptops and find the handout. Use the two minutes to check the wifi reaches cdn.amplitude.com from a participant's machine.</span>
+  </div>
+</div>
+
+<!-- ============================= HANDS ON ============================= -->
+
+<div class="act hands">
+  <p class="num">Hands on</p>
+  <h2>Your turn — six stations</h2>
+  <p class="budget">Slides 51–59 · 54 minutes · ends at 1:52 · <strong>protect this block</strong></p>
+</div>
+
+<div class="panel">
+  <h3>How to run the hands-on hour</h3>
+  <ul>
+    <li><strong>Announce each station, then stop talking.</strong> Your job for the next 54 minutes is to circulate, not present. Put the station slide up and leave it there.</li>
+    <li><strong>Call time out loud</strong> at the halfway point of each station. "Five minutes left on station two" prevents the slow drift that eats station five.</li>
+    <li><strong>Watch for the four failure modes</strong> (below). You will see each of them at least twice.</li>
+    <li><strong>Protect stations 4 and 5.</strong> Building the app is the fun part and it will eat the clock. If stations 2 and 3 overrun, cut station 2's polish time — not the two stations where they choose what to measure and then look at it.</li>
+  </ul>
+</div>
+
+<div class="panel">
+  <h3>The four failures you'll be debugging</h3>
+  <ol class="plainlist">
+    <li><strong>Nothing arrives at all.</strong> Nine times out of ten they copied Amplitude's prompt <em>without</em> clicking the API key button, so the app is initialising with the literal string <code>AMPLITUDE_API_KEY</code>. Otherwise: a key from a different project, the secret key, or an ad blocker. Check the network tab for requests to <code>amplitude.com</code>.</li>
+    <li><strong>Init ended up server-side.</strong> Specific to the prompt route, and common in Next.js. The prompt asks for client-only; sometimes the tool ignores it. Symptom: no events at all, no console errors.</li>
+    <li><strong>Events arrive but properties are empty.</strong> The variable wasn't in scope where the AI put the <code>track()</code> call. Common, and a useful thing for a PM to have hit once.</li>
+    <li><strong>Events arrive twice.</strong> The tool wired both a specific action handler and a generic click handler. Ask it to list every <code>track()</code> call it added.</li>
+  </ol>
+  <p><strong>Meta-point worth making out loud when you're debugging with someone:</strong> every one of these is a thing a PM would otherwise never see, because an engineer would fix it silently before the PM ever looked at the data. Feeling it once changes how you read a dashboard.</p>
+</div>
+
+<div class="slide-block amber">
+  <div class="tab"><span class="sn">51</span><span class="clock">0:58</span></div>
+  <div>
+    <h3>Hands-on divider</h3>
+    <p>"Right. Six stations, forty-five minutes, and at the end of it you'll have built a product, instrumented it, and analysed your own behaviour."</p>
+    <p>"Everything you need — prompts, code, the finished app — is on the handout. Open that now."</p>
+    <span class="stage">Make sure every single person has the handout open before you move on. This is the moment to check, not later.</span>
+  </div>
+</div>
+
+<div class="slide-block amber">
+  <div class="tab"><span class="sn">52</span><span class="clock">0:59</span></div>
+  <div>
+    <h3>Three ground rules</h3>
+    <p>"Three rules."</p>
+    <p>"<strong>One — read what the AI wrote.</strong> Three prompts do the typing today, but the learning is in reviewing the output: which package, initialised where, are the property types right. And if your events don't show up, debug it rather than routing around it — that's the part that transfers to your actual job."</p>
+    <p>"<strong>Two — ask your neighbour first, then me.</strong> Nearly every problem in the next hour is one of four problems, and someone at your table has already hit it."</p>
+    <p>"<strong>Three — nobody gets blocked.</strong> There's a finished, instrumented app on the handout. If your build goes sideways, take that one and carry on. The analysis is the point, not the app."</p>
+    <p>"And if you finish early, help someone who hasn't. You'll learn more explaining it than doing it twice."</p>
+  </div>
+</div>
+
+<div class="slide-block amber">
+  <div class="tab"><span class="sn">53</span><span class="clock">1:00</span></div>
+  <div>
+    <h3>Station 1 — Get your project · 6 min</h3>
+    <p>"Six minutes, and it's the short one. Log in or create a free account. <strong>Create a new project</strong> called workshop-yourname — please don't do this in a project with real data in it. Then copy the API key from General settings and keep the tab open, because we come back to Amplitude at station 3."</p>
+    <p>"One thing to flag while you're in settings: <strong>the API key is not the secret key.</strong> The API key is designed to sit in client-side code where anyone can see it — that's fine and normal. If you find yourself copying something labelled 'secret', you've got the wrong one."</p>
+    <p>"While you're in there, find four things in the left nav so you're not hunting later: Data, Charts, Chat, Agents."</p>
+    <span class="stage">Circulate. Two things go wrong here: people can't find project settings, and people create the project in the wrong org. Both are quick to fix if you catch them early.</span></div>
+</div>
+
+<div class="slide-block amber">
+  <div class="tab"><span class="sn">54</span><span class="clock">1:06</span></div>
+  <div>
+    <h3>Station 2 — Vibe code a to-do app · 12 min</h3>
+    <p>"Twelve minutes. Open Lovable, or Claude Code, or Cursor — whatever you have. <strong>Prompt one</strong> is on the handout. Paste it as-is; don't improve it."</p>
+    <p>"Two things. <strong>The app needs several distinct actions</strong> — add, complete, delete, filter, set a priority. An app with one button gives you nothing to analyse later. And <strong>keep the chat open</strong> — stations 3 and 4 are two more prompts in this same conversation. Don't start a fresh chat."</p>
+    <p>"And I'll say this because I know the room: <strong>resist the urge to polish.</strong> The app is not the deliverable. Nobody is judging your border radius."</p>
+    <span class="stage">Call "four minutes left" at the eight minute mark, firmly. This is the station that eats the hour — people get absorbed in making the app nice.</span>
+    <span class="stage">Anyone whose build is broken at ten minutes: hand them the finished app and move them on. Don't debug someone else's generated code in a workshop.</span>
+  </div>
+</div>
+
+<div class="slide-block amber">
+  <div class="tab"><span class="sn">55</span><span class="clock">1:18</span></div>
+  <div>
+    <h3>Station 3 — Let Amplitude instrument it · 12 min</h3>
+    <p>"Twelve minutes. Now there's an app to instrument, so go back to Amplitude and open the <strong>JavaScript quickstart</strong>, then the tab marked <strong>AI Prompt</strong>."</p>
+    <p>"Before you copy anything — <strong>click the API key button</strong> in that code block. It injects your real key into the prompt text. Miss that and you'll paste the literal words AMPLITUDE_API_KEY into your app, nothing will arrive, and there'll be no error telling you why."</p>
+    <p>"Then copy the whole prompt, paste it into the same chat as prompt one, and let it work."</p>
+    <p>"While it runs, here's what to do next: <strong>read what it changed.</strong> Which package did it install? Where does init run — is it once, at app load, client-side only? Is Autocapture actually on? Is Session Replay's sample rate set to one? Did it invent any events of its own?"</p>
+    <p>"That list is on the handout as a checklist. It's the same review you'd do on an engineer's instrumentation pull request — worth practising here, where the stakes are zero and it's your own code."</p>
+    <p>"Then reload, click around, and open <strong>Data → Event Explorer</strong>. You should see page views, sessions and element clicks within a few seconds."</p>
+    <p>"Worth noting: <strong>you wrote no instrumentation code, and you have Autocapture and Session Replay running.</strong> That part's handled, so station 4 is where you spend the effort."</p>
+    <span class="stage">Your busiest station. Ask the room out loud whether everyone clicked the API key button before copying — it's the failure that costs the most time and it's invisible until nothing arrives.</span>
+    <span class="stage">Also watch for init landing server-side, common in Next.js. Same symptom: no events, no errors.</span></div>
+</div>
+
+<div class="slide-block amber">
+  <div class="tab"><span class="sn">56</span><span class="clock">1:30</span></div>
+  <div>
+    <h3>Station 4a — Decide what to measure</h3>
+    <span class="beat">The most important station. Don't rush it.</span>
+    <p>"Hands off keyboards for five minutes."</p>
+    <p>"Autocapture just told you <em>what's happening</em> in your app. It cannot tell you whether anyone <strong>succeeded</strong>. That needs events you chose — and choosing them is the part no tool does for you. It's the part that's your job."</p>
+    <p>"The example on screen: question, 'do people who set priorities complete more tasks?' That needs two events, Task Created and Task Completed. It needs a priority property on both — and it's an <em>event</em> property, because it describes that task, not the person. And it becomes a funnel segmented by priority."</p>
+    <p>"Do that for four questions. You get an event list <strong>derived from questions rather than from staring at your own UI</strong>. That is the entire difference between a tracking plan and a pile of events."</p>
+    <span class="stage">Enforce the five minutes with no typing. This is the step everyone wants to skip, and if you let them skip it, station 5 falls apart because their events won't answer anything. If the room starts typing, say so out loud.</span>
+  </div>
+</div>
+
+<div class="slide-block amber">
+  <div class="tab"><span class="sn">57</span><span class="clock">1:34</span></div>
+  <div>
+    <h3>Station 4b — Prompt three, then verify</h3>
+    <p>"Now paste <strong>prompt three</strong> from the handout. Unlike prompt two, it dictates the names — exact event names, exact property names, don't invent your own."</p>
+    <p>"That's on purpose. Left to itself an AI tool will give you <code>onTaskAdd</code>, and you'll be living with that name for a long time. Naming is worth keeping hold of — not handing to an engineer, and certainly not to a model that hasn't seen your taxonomy."</p>
+    <p>"Two things worth pointing at on the slide. <code>was_completed</code> on a deletion separates <strong>tidying up</strong> from <strong>giving up</strong> — one property, two completely different behaviours. And there's deliberately no <code>Button Clicked</code> event with a <code>button_name</code> property, because that pattern makes every funnel step the same event with a different filter."</p>
+    <p>"Then verify again in Event Explorer, and use all four checks this time: events arrive, <strong>names are exactly what you specified</strong>, properties are populated, and types are right. That last one bites — a number arriving as the string 'three' sits there until the day you try to average it."</p>
+    <span class="stage">Expect two failures here: properties coming through undefined because the variable wasn't in scope where the AI put the call, and events firing twice. Both are on the handout. Get people to ask their tool to list every track() call it added — fastest way to find the double-fire.</span>
+    <span class="stage">If anyone's tool produced a generic Button Clicked event, make them fix it. It's the most valuable thirty seconds in the workshop.</span>
+  </div>
+</div>
+
+<div class="slide-block amber">
+  <div class="tab"><span class="sn">58</span><span class="clock">1:42</span></div>
+  <div>
+    <h3>Station 5 — Analyse your own data · 10 min</h3>
+    <p>"Ten minutes, and this is the payoff. First, make some data — two minutes of hammering your own app. Vary the priorities. Complete some, delete some, leave some open. Be a realistic user and also a weird one."</p>
+    <p>"Then three things. Event Segmentation — Task Created over time, grouped by priority. A funnel — Task Created to Task Completed, then segment by priority and <strong>see whether your station 4 hypothesis actually held</strong>. And a cohort of users who created three or more tasks. It'll be a cohort of one, which is fine — the mechanic is the point."</p>
+    <p>"Then ask Global Agent something about <em>your own app</em>. 'Which priority gets completed most?' It's a much stranger and better experience when it's your data and you know what the answer should be."</p>
+    <p>"One honest caveat: <strong>you cannot build a real retention chart today</strong>, because retention needs days of data and you have about twenty minutes of it. Look at retention in a demo project instead. It's the chart you'll rely on most and the one you can't fake in an hour."</p>
+  </div>
+</div>
+
+<div class="slide-block amber">
+  <div class="tab"><span class="sn">59</span><span class="clock">1:52</span></div>
+  <div>
+    <h3>Station 6 — Stretch goals</h3>
+    <p>"If you're ahead — three options. <strong>Session Replay is already running</strong>, because prompt two turned it on at sample rate one. So go and watch yourself use your own app; it's a strange experience and usually tells you something. Build a one-question survey, target your own app, answer it, then find your own response as data. Or put a feature flag around a button and watch the exposure event arrive."</p>
+    <p>"Also worth trying: connect Amplitude MCP to your coding tool and ask it to review your instrumentation against your own taxonomy."</p>
+    <span class="stage">Use this slide as the buffer. If the room is behind, skip it entirely — that's what it's for.</span>
+  </div>
+</div>
+
+<!-- ============================= WRAP ============================= -->
+
+<div class="act">
+  <p class="num">Wrap</p>
+  <h2>Close and Q&amp;A</h2>
+  <p class="budget">Slides 60–63 · 8 minutes · ends at 2:00</p>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">60</span><span class="clock">1:52</span></div>
+  <div>
+    <h3>What you just did</h3>
+    <span class="stage">Get everyone's attention back properly before starting. Laptops half-closed.</span>
+    <p>"Look at what you just did. You instrumented a real product with three prompts and no hand-written tracking code. You <em>chose</em> four events, from questions, and made the tool use your names. You verified the data arrived, live. You analysed your own behaviour with a segmentation and a funnel. And next time, you act on it."</p>
+    <p>"The work wasn't in the typing — that's handled. It was in <strong>deciding what to measure, and checking that what arrived was what you asked for.</strong>"</p>
+    <p>"The scale was a toy. <strong>The workflow was not.</strong> That's exactly the sequence you'll run on something real. The only differences are that the questions matter more and the data takes longer to arrive."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">61</span><span class="clock">1:54</span></div>
+  <div>
+    <h3>Three habits</h3>
+    <p>"Three things worth doing, picked because none of them need permission, budget or engineering time."</p>
+    <p>"<strong>One — write the measurement plan in the spec.</strong> Before the build. 'How will we know this worked' answered in the same document as 'what are we building', or it doesn't get answered at all."</p>
+    <p>"<strong>Two — watch four users a week.</strong> Four replays, twenty minutes. More product insight per minute than any dashboard, and it keeps your numbers honest."</p>
+    <p>"<strong>Three — click into every number.</strong> Before it goes in a deck, Microscope into it and look at the real users. You'll catch something about one time in five."</p>
+    <p>"That's it. Three things, no approval needed."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">62</span><span class="clock">1:56</span></div>
+  <div>
+    <h3>Where next</h3>
+    <p>"Resources are on the slide and on the handout. The docs are good — start with 'Plan your taxonomy' and 'Find the right chart'. Academy has the structured courses. Connect MCP to your coding tool; it takes two minutes and changes how you work."</p>
+    <p>"If you try one thing this week: <strong>take the four-question exercise from station 4 and run it on whatever you're currently shipping.</strong> Write the questions, derive the events, then check what's already instrumented."</p>
+  </div>
+</div>
+
+<div class="slide-block">
+  <div class="tab"><span class="sn">63</span><span class="clock">1:57</span></div>
+  <div>
+    <h3>Questions</h3>
+    <p>"Questions — then go and instrument something."</p>
+    <span class="stage">Three minutes of Q&amp;A. If nothing comes, prime it with one of the questions below.</span>
+    <p><strong>Primers that reliably start a conversation:</strong></p>
+    <ul class="plainlist">
+      <li>"Who's got an event name in their product they're embarrassed by?"</li>
+      <li>"What's a question about your product you currently can't answer?"</li>
+      <li>"Who's going to go and check whether their funnel's conversion window is wrong?"</li>
+    </ul>
+  </div>
+</div>
+
+<hr class="hard">
+
+<div class="panel">
+  <h3>Questions you should expect, and short answers</h3>
+  <ul>
+    <li><strong>"Doesn't Autocapture create a mess of events?"</strong> It creates a lot of <em>data</em>, but a small number of event types — they're generic events with rich properties, not thousands of names. The mess comes from undisciplined custom events, not from Autocapture.</li>
+    <li><strong>"How is this different from GA4?"</strong> GA4 is built for marketing attribution and sessions; Amplitude is built for product behaviour and people. The practical difference is retention, cohorts and funnels on real users, plus the fact that you can act on what you find in the same system.</li>
+    <li><strong>"What does it cost?"</strong> Billing is based on monthly tracked users, not events, which is why "should we track this event" is usually not a cost question. Point at the pricing page rather than quoting numbers.</li>
+    <li><strong>"Is the API key in client code a security problem?"</strong> No — it's write-only, designed to be public. The secret key is the one that matters. Worth being crisp about, because someone's security team will ask them.</li>
+    <li><strong>"Can we send data from the warehouse instead of instrumenting?"</strong> Yes, and it's great for backfill and for money events. But you lose the interface-level behaviour — clicks, friction, replay — which is usually the reason a PM wanted analytics in the first place.</li>
+    <li><strong>"How many events should we have?"</strong> Fewer than you think. A well-run product area is often twenty to fifty well-named events. If you're at eight hundred, the problem isn't discipline, it's that nobody owns the plan.</li>
+  </ul>
+</div>
+
+<p class="foot">Workshop pack: <code>slides.html</code> · <code>talk-track.html</code> · <code>handout.html</code> · <code>todo-app.html</code> · <code>outline.md</code></p>
+
+</div>
