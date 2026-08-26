@@ -348,6 +348,26 @@ pre.code .hl { color: var(--amber); }
 .pill.hot { border-color: var(--amber); color: var(--amber); }
 .pill.ok  { border-color: var(--teal);  color: var(--teal); }
 
+.urlbox {
+  margin-top: 26px;
+  border: 1px solid var(--teal);
+  background: var(--teal-ink);
+  border-radius: 12px;
+  padding: 18px 24px;
+  display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+}
+.urlbox .lbl {
+  font-family: var(--mono); font-size: 12px;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--teal);
+  flex: none;
+}
+.urlbox .u {
+  font-family: var(--mono);
+  font-size: 30px; letter-spacing: -.01em;
+  color: var(--text); font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
 /* ---------- agent findings (FBi story) ---------- */
 
 .findings { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 22px; }
@@ -672,10 +692,13 @@ svg .sm  { font-family: "IBM Plex Sans", sans-serif; font-size: 12.5px; font-wei
     <ul class="rows tight">
       <li><span class="term">A laptop</span><span class="def">Anything that runs a browser.</span></li>
       <li><span class="term">An Amplitude login</span><span class="def">Or sign up for a free account — we do that at station 1.</span></li>
-      <li><span class="term">A coding tool</span><span class="def">Lovable, Claude Code or Cursor. Lovable needs nothing installed.</span></li>
-      <li><span class="term">The handout</span><span class="def">Every prompt and snippet is on it. Open it now.</span></li>
+      <li><span class="term">The pack</span><span class="def">Slides, handout and the app you'll use. <strong>Open it now.</strong></span></li>
     </ul>
-    <p class="caption">If any of that isn't working, tell me during the break rather than at the start of the exercise. There's a finished app you can use instead if you get stuck.</p>
+    <div class="urlbox">
+      <span class="lbl">Everything's here</span>
+      <span class="u">shermozle.github.io/product-workshop</span>
+    </div>
+    <p class="caption">You won't need a code editor or a coding tool — nothing gets built today. If the link won't load, tell me in the break rather than at the start of the exercise.</p>
   </div>
 </section>
 
@@ -1770,6 +1793,10 @@ Requirements:
     <ul class="contains">
       <li>1 · Get your project</li><li>2 · Connect and use it</li><li>3 · What can you answer?</li><li>4 · Answer them</li><li>5 · Stretch</li>
     </ul>
+    <div class="urlbox" style="border-color:var(--amber);background:var(--amber-ink)">
+      <span class="lbl" style="color:var(--amber)">Handout</span>
+      <span class="u">shermozle.github.io/product-workshop</span>
+    </div>
   </div>
 </section>
 
@@ -1791,7 +1818,7 @@ Requirements:
       <div class="card amber">
         <span class="tag">Rule three</span>
         <h3>Nobody gets blocked</h3>
-        <p>There's a finished, instrumented app on the handout. If your build goes sideways, take that one and carry on. The analysis is the point.</p>
+        <p>Everyone starts from the same working app, so if something misbehaves it's almost certainly the API key. Grab me and we'll sort it in half a minute.</p>
       </div>
     </div>
     <p class="caption">If you finish a station early, give your neighbour a hand.</p>
@@ -1979,7 +2006,7 @@ Requirements:
       <li><span class="term">Academy</span><span class="def"><strong>academy.amplitude.com</strong> — structured courses and the certifications, if that's useful to you.</span></li>
       <li><span class="term">MCP</span><span class="def">Connect Amplitude to your coding tool. About two minutes to set up.</span></li>
       <li><span class="term">Community</span><span class="def">The Amplitude community forum, for the questions docs don't cover.</span></li>
-      <li><span class="term">Today's pack</span><span class="def">Slides, talk track, handout and the finished app.</span></li>
+      <li><span class="term">Today's pack</span><span class="def">Slides, talk track, handout and the app — <strong>shermozle.github.io/product-workshop</strong></span></li>
     </ul>
     <p class="caption">If you try one thing this week, take the four-question exercise from station 4 and run it on whatever you're currently shipping.</p>
   </div>
@@ -1990,7 +2017,7 @@ Requirements:
     <h1>Questions</h1>
     <div class="meta">
       <span>Thank you</span>
-      <span><b>Slides, handout &amp; app</b> in the pack</span>
+      <span><b>shermozle.github.io/product-workshop</b></span>
       <span>Come find me after</span>
     </div>
   </div>
