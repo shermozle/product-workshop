@@ -499,6 +499,7 @@
       </div>
       <div class="panel-body">
         <ul class="plan">
+          <li><code>Session Replay</code><span>every session recorded — sampleRate 1</span></li>
           <li><code>Task Created</code><span>priority, has_due_date, title_length, open_tasks_after</span></li>
           <li><code>Task Completed</code><span>priority, seconds_to_complete, was_overdue</span></li>
           <li><code>Task Reopened</code><span>priority</span></li>
@@ -529,6 +530,7 @@
 
   var STORAGE_KEY = "tickbox.amplitude.apikey";
   var connected = false;
+  var replayOn = false;
 
   var statusEl = document.getElementById("conn-status");
   var labelEl  = document.getElementById("conn-label");
@@ -549,6 +551,17 @@
     s.async = true;
 
     s.onload = function () {
+      // Session Replay has to be added as a plugin BEFORE init, otherwise the
+      // Unified Script gives you analytics only. sampleRate 1 = record every
+      // session, which is what you want for a workshop and not for production.
+      replayOn = false;
+      try {
+        if (window.sessionReplay && window.sessionReplay.plugin) {
+          window.amplitude.add(window.sessionReplay.plugin({ sampleRate: 1 }));
+          replayOn = true;
+        }
+      } catch (e) { /* replay unavailable — analytics still works */ }
+
       // The Unified Script self-initialises with remote config. Calling init
       // again is a safe no-op, and makes the config explicit for teaching.
       try {
@@ -560,9 +573,10 @@
 
       connected = true;
       localStorage.setItem(STORAGE_KEY, apiKey);
-      setStatus("live", "Sending to Amplitude");
+      setStatus("live", replayOn ? "Sending · replay on" : "Sending to Amplitude");
       connBtn.textContent = "Reconnect";
       flushQueue();
+      noteReplay();
     };
 
     s.onerror = function () {
@@ -604,6 +618,25 @@
     } else {
       queue.push([name, props]);
     }
+  }
+
+  // Session Replay assigns an ID once recording starts. Showing it is the
+  // simplest proof to a room that replay is actually running.
+  function noteReplay() {
+    if (!replayOn || !window.sessionReplay || !window.sessionReplay.getSessionReplayProperties) return;
+    var tries = 0;
+    var t = setInterval(function () {
+      tries++;
+      var props = {};
+      try { props = window.sessionReplay.getSessionReplayProperties() || {}; } catch (e) { /* not ready */ }
+      var id = props["[Amplitude] Session Replay ID"];
+      if (id) {
+        clearInterval(t);
+        renderLogEntry("Session Replay recording", { session_replay_id: String(id).slice(0, 24) + "…" }, true);
+      } else if (tries > 20) {
+        clearInterval(t);
+      }
+    }, 500);
   }
 
   function flushQueue() {

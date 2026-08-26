@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amplitude End to End</title>
-<meta name="description" content="A two-hour workshop for product practitioners: a tour of Amplitude, then building, instrumenting and analysing an app yourself.">
+<meta name="description" content="A two-hour workshop for product practitioners: a tour of Amplitude, then connecting a working app to your own project and reading the data it produces.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..125,400..800;1,75..125,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,300..600;1,400&display=swap">
@@ -200,11 +200,11 @@ footer a { color: var(--blue); }
   <header>
     <p class="eyebrow">Workshop pack</p>
     <h1>Amplitude End to End</h1>
-    <p class="lede">Two hours for product practitioners: an hour touring the platform, then an hour building an app, instrumenting it, and analysing your own behaviour in your own Amplitude project.</p>
+    <p class="lede">Two hours for product practitioners: an hour touring the platform, then an hour connecting a working app to your own Amplitude project and working out what its data can — and can't — tell you.</p>
     <div class="meta">
       <span>2 hours</span>
-      <span>63 slides</span>
-      <span>6 hands-on stations</span>
+      <span>62 slides</span>
+      <span>5 hands-on stations</span>
       <span>No prior Amplitude needed</span>
     </div>
   </header>
@@ -216,14 +216,14 @@ footer a { color: var(--blue); }
     <a class="card amber" href="handout.html">
       <span class="tag">Start here</span>
       <h3>Handout</h3>
-      <p>Every prompt, snippet and checklist for the six hands-on stations. Copy buttons on all the code.</p>
+      <p>Everything you need for the five hands-on stations — the taxonomy, the exercise, and the charts to build.</p>
       <span class="go">Open the handout →</span>
     </a>
 
     <a class="card" href="slides.html">
       <span class="tag">The deck</span>
       <h3>Slides</h3>
-      <p>All 63 slides. Arrow keys to move, <code>O</code> for a jump menu, <code>?</code> for the rest of the keys.</p>
+      <p>All 62 slides. Arrow keys to move, <code>O</code> for a jump menu, <code>?</code> for the rest of the keys.</p>
       <span class="go">Open the slides →</span>
     </a>
 
@@ -237,24 +237,22 @@ footer a { color: var(--blue); }
     <a class="card teal" href="todo-app.html">
       <span class="tag">Working example</span>
       <h3>Tickbox</h3>
-      <p>A finished, instrumented to-do app. Paste in your API key and watch each event fire as you trigger it.</p>
+      <p>The app you'll use. Paste in your API key and watch each event fire as you trigger it. Session Replay included.</p>
       <span class="go">Open Tickbox →</span>
     </a>
   </div>
 
   <h2 class="sec">What the hands-on hour does</h2>
-  <p class="secnote">Three prompts, and no hand-written tracking code.</p>
+  <p class="secnote">Nobody builds or instruments anything — the app is done, so the time goes on reading the data.</p>
 
   <ol class="flow">
     <li><strong>Create an Amplitude project</strong> and copy its API key.</li>
-    <li><strong>Vibe code a to-do app</strong> in Lovable, Claude Code or Cursor.</li>
-    <li><strong>Let Amplitude instrument it.</strong> Its own AI Prompt tab generates a prompt with your key already in it — paste that into the same chat, then read what it changed.</li>
-    <li><strong>Add the events you chose.</strong> Five minutes deciding what's worth measuring, then a prompt that dictates the names.</li>
-    <li><strong>Analyse your own behaviour</strong> — a segmentation, a funnel, a cohort, and a question put to Global Agent.</li>
+    <li><strong>Connect Tickbox</strong> — a small to-do app that's already instrumented — and use it properly for five minutes.</li>
+    <li><strong>Read what it sends.</strong> Six events and their properties. Write four questions you'd want answered, and sort them: answerable, nearly, or not a chance.</li>
+    <li><strong>Go and answer them</strong> — a segmentation, a funnel, a cohort, and a question put to Global Agent in plain English.</li>
   </ol>
-
   <div class="note">
-    <p>The part worth taking away is step 4. Deciding what to measure, and checking that what arrived is what you asked for, is the bit no tool does for you.</p>
+    <p>Step 3 is the one that matters. Finding a question the data <em>can't</em> answer is the moment a taxonomy stops being an engineering detail and starts being a product decision.</p>
   </div>
 
   <h2 class="sec">Shape of the two hours</h2>
@@ -266,13 +264,13 @@ footer a { color: var(--blue); }
       <tr><th>How I use Amplitude — FBi</th><td>7 min</td><td>0:12</td></tr>
       <tr><th>Demo, live</th><td>6 min</td><td>0:18</td></tr>
       <tr><th>The mental model</th><td>8 min</td><td>0:26</td></tr>
-      <tr><th>Getting data in</th><td>8 min</td><td>0:34</td></tr>
-      <tr><th>Data you can trust</th><td>5 min</td><td>0:39</td></tr>
-      <tr><th>Understanding what happened</th><td>8 min</td><td>0:47</td></tr>
-      <tr><th>Doing something about it</th><td>5 min</td><td>0:52</td></tr>
-      <tr><th>Amplitude AI</th><td>4 min</td><td>0:56</td></tr>
-      <tr><th>How it all fits</th><td>2 min</td><td>0:58</td></tr>
-      <tr class="hands"><th>Hands on — stations 1–6</th><td>54 min</td><td>1:52</td></tr>
+      <tr><th>Getting data in</th><td>10 min</td><td>0:36</td></tr>
+      <tr><th>Data you can trust</th><td>5 min</td><td>0:41</td></tr>
+      <tr><th>Understanding what happened</th><td>12 min</td><td>0:53</td></tr>
+      <tr><th>Doing something about it</th><td>7 min</td><td>1:00</td></tr>
+      <tr><th>Amplitude AI</th><td>6 min</td><td>1:06</td></tr>
+      <tr><th>How it all fits</th><td>2 min</td><td>1:08</td></tr>
+      <tr class="hands"><th>Hands on — stations 1–5</th><td>44 min</td><td>1:52</td></tr>
       <tr><th>Wrap and questions</th><td>8 min</td><td>2:00</td></tr>
     </tbody>
   </table>
