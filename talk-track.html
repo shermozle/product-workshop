@@ -470,7 +470,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
     <li><strong>Watch (2 min).</strong> Click into the drop-off — Microscope, then a replay of someone who fell out. Stop talking and let the room watch for fifteen seconds.</li>
     <li><strong>Act (1.5 min).</strong> Save those users as a cohort. Show — don't build — where it goes next: an experiment audience, or a survey target.</li>
   </ol>
-  <p><strong>Optional, if the clock allows:</strong> before building anything, hit <code>⌘⇧K</code> and ask Global Agent the question in plain English. Costs ninety seconds and sets up Act 6.</p>
+  <p><strong>Optional, if the clock allows:</strong> before building anything, open Global Agent and ask the question in plain English. Costs ninety seconds and sets up Act 6.</p>
   <p><strong>If it can't run:</strong> narrate the four beats from slide 9 and say plainly that it's not cooperating. Don't improvise a funnel on data you haven't checked — a broken-looking chart teaches the wrong lesson. Promise them the real thing at station 5.</p>
   <p><strong>Running long?</strong> Cut the segment beat, not the replay. The replay is what earns the demo.</p>
 </div>
@@ -905,8 +905,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
   <div class="tab"><span class="sn">45</span><span class="clock">0:53</span></div>
   <div>
     <h3>Global Agent</h3>
-    <span class="stage">Best done live. Command-Shift-K in your own project, ask one real question, let them watch it build the chart. Far more convincing than the slide.</span>
-    <p>"Global Agent is on every page. Command-Shift-K."</p>
+    <span class="stage">Best done live. Open it in your own project, ask one real question, let them watch it build the chart. Far more convincing than the slide.</span>
+    <p>"Global Agent is on every page — the chat button in the nav, or the floating button bottom right."</p>
     <p>"Four things make it not-a-chatbot. It <strong>knows your context</strong> — 'why did this dip' works, because it can see the chart you're looking at. It's <strong>grounded in your data</strong>, and every claim links to the chart that backs it, so you can check its work. It <strong>takes actions</strong> — builds charts, creates cohorts, edits dashboards and notebooks. And it <strong>knows your team's existing work</strong>, so it searches for prior analyses before making a fifth duplicate."</p>
     <p>"The mode I'd point you at is <strong>getting oriented in an unfamiliar project</strong>. You inherit a product area — what events exist, what does the team actually look at, is there prior work on checkout. Those questions normally take a lot of asking around."</p>
     <p>"Still validate anything important. It links its sources precisely so you can."</p>
@@ -999,7 +999,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
 <div class="panel">
   <h3>The four failures you'll be debugging</h3>
   <ol class="plainlist">
-    <li><strong>Nothing arrives at all.</strong> Nine times out of ten they copied Amplitude's prompt <em>without</em> clicking the API key button, so the app is initialising with the literal string <code>AMPLITUDE_API_KEY</code>. Otherwise: a key from a different project, the secret key, or an ad blocker. Check the network tab for requests to <code>amplitude.com</code>.</li>
+    <li><strong>Nothing arrives at all.</strong> Nine times out of ten they copied Amplitude's prompt <em>without</em> clicking the API key button, so the app is initialising with the literal string <code>AMPLITUDE_API_KEY</code>. Otherwise: a key from a different project, the secret key, or an ad blocker. <strong>The Chrome extension splits this in two</strong> — if it shows no events, the SDK isn't running; if it shows events and Amplitude has none, it's the key or the network.</li>
     <li><strong>Init ended up server-side.</strong> Specific to the prompt route, and common in Next.js. The prompt asks for client-only; sometimes the tool ignores it. Symptom: no events at all, no console errors.</li>
     <li><strong>Events arrive but properties are empty.</strong> The variable wasn't in scope where the AI put the <code>track()</code> call. Common, and a useful thing for a PM to have hit once.</li>
     <li><strong>Events arrive twice.</strong> The tool wired both a specific action handler and a generic click handler. Ask it to list every <code>track()</code> call it added.</li>
@@ -1061,6 +1061,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
     <p>"While it runs, here's what to do next: <strong>read what it changed.</strong> Which package did it install? Where does init run — is it once, at app load, client-side only? Is Autocapture actually on? Is Session Replay's sample rate set to one? Did it invent any events of its own?"</p>
     <p>"That list is on the handout as a checklist. It's the same review you'd do on an engineer's instrumentation pull request — worth practising here, where the stakes are zero and it's your own code."</p>
     <p>"Then reload, click around, and open <strong>Data → Event Explorer</strong>. You should see page views, sessions and element clicks within a few seconds."</p>
+    <p>"Get everyone to install the <strong>Amplitude Chrome extension</strong> at this point too — the link's on the handout, <code>tinyurl.com/ampl-debug</code>. It shows what's actually leaving the browser, which is how you tell 'nothing is being sent' from 'something is being sent and not arriving'. They'll use it again at station 4."</p>
     <p>"Worth noting: <strong>you wrote no instrumentation code, and you have Autocapture and Session Replay running.</strong> That part's handled, so station 4 is where you spend the effort."</p>
     <span class="stage">Your busiest station. Ask the room out loud whether everyone clicked the API key button before copying — it's the failure that costs the most time and it's invisible until nothing arrives.</span>
     <span class="stage">Also watch for init landing server-side, common in Next.js. Same symptom: no events, no errors.</span></div>
